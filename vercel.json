@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/download.js": {
+      "maxDuration": 300,
+      "memory": 1024
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/download",
+      "destination": "/api/download"
+    }
+  ]
+}
