@@ -1,0 +1,9 @@
+{
+  "name": "aetherstore",
+  "version": "1.0.0",
+  "description": "AetherStore - Premium App Downloader with MediaFire Proxy",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
