@@ -24,7 +24,7 @@ export default async function handler(req, res) {
 
   try {
     const getRes = await fetch(url, {
-      headers: { Authorization: `token ${GITHUB_TOKEN}`, 'User-Agent': 'AetherStore' }
+      headers: { Authorization: `token ${GITHUB_TOKEN}`, 'User-Agent': 'Aetheranjay' }
     });
     
     if (!getRes.ok) {
