@@ -9,27 +9,24 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Password Admin Salah!' });
   }
 
-  // ========================================================
-  // ⚠️ MASUKKAN TOKEN DAN REPO ANDA DI SINI
-  // ========================================================
-  const GITHUB_TOKEN = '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'; // <--- GANTI DENGAN TOKEN BARU
-  const GITHUB_REPO = 'ajkajiharka/atherstore';       // <--- SUDAH SAYA ISI OTOMATIS
-  // ========================================================
+  // MENGAMBIL DARI VERCEL, BUKAN DARI KODE
+  const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+  const GITHUB_REPO = process.env.GITHUB_REPO || 'ajkajiharka/atherstore'; 
 
-  if (!GITHUB_TOKEN || GITHUB_TOKEN.includes('ghp_TOKEN_BARU')) {
-    return res.status(500).json({ error: 'Token GitHub belum dimasukkan di api/admin.js' });
+  if (!GITHUB_TOKEN) {
+    return res.status(500).json({ error: 'Token GitHub belum diatur di Vercel.' });
   }
 
   const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/apps.json`;
 
   try {
     const getRes = await fetch(url, {
-      headers: { Authorization: `token ${GITHUB_TOKEN}`, 'User-Agent': 'Aetheranjay' }
+      headers: { Authorization: `token ${GITHUB_TOKEN}`, 'User-Agent': 'AetherStore' }
     });
     
     if (!getRes.ok) {
         const errData = await getRes.json();
-        throw new Error(`Gagal akses GitHub. Pastikan Token & Repo benar. (${errData.message || getRes.status})`);
+        throw new Error(`Gagal akses GitHub. (Pesan: ${errData.message || getRes.status})`);
     }
     
     const fileData = await getRes.json();
