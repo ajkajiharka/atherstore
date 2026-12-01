@@ -1,36 +1,38 @@
 [
   {
-    "id": "auralys",
+    "id": "auralys-123",
     "name": "Auralys",
     "tagline": "Pemutar audio premium",
-    "desc": "Pemutar musik dengan equalizer 10-band, dukungan lossless FLAC/ALAC, lirik tersinkronisasi, dan antarmuka gelap premium tanpa iklan.",
+    "desc": "Pemutar musik dengan equalizer 10-band, dukungan lossless FLAC/ALAC.",
     "version": "v2.4.1",
     "size": 48,
     "category": "Multimedia",
-    "icon": "audio",
     "link": "https://www.mediafire.com/file/CONTOH123/auralys.apk/file",
-    "releaseDate": "",
     "screenshots": [
-      "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&q=80",
-      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80",
-      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80"
-    ]
+      "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&q=80"
+    ],
+    "info_rilis": "2011",
+    "info_android": "10+",
+    "info_updated": "12 Desember 2026",
+    "info_kompatibel": "Perangkat Anda berfungsi",
+    "is_published": true,
+    "release_date": ""
   },
   {
-    "id": "vaultix",
-    "name": "Vaultix",
-    "tagline": "Manajer file terenkripsi",
-    "desc": "Kelola file dengan enkripsi AES-256, sinkronisasi cloud pribadi, mode privasi, dan pembersih cache otomatis.",
-    "version": "v1.9.0",
-    "size": 32,
-    "category": "Produktivitas",
-    "icon": "vault",
-    "link": "https://www.mediafire.com/file/CONTOH456/vaultix.apk/file",
-    "releaseDate": "",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80",
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&q=80",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80"
-    ]
+    "id": "lumen-456",
+    "name": "Lumen",
+    "tagline": "Editor foto sinematik",
+    "desc": "Editor foto dengan filter sinematik. Segera hadir di AetherStore!",
+    "version": "v1.0",
+    "size": 76,
+    "category": "Fotografi",
+    "link": "#",
+    "screenshots": [],
+    "info_rilis": "2026",
+    "info_android": "12+",
+    "info_updated": "1 Januari 2027",
+    "info_kompatibel": "Android 12 ke atas",
+    "is_published": false,
+    "release_date": "2027-01-01T10:00:00"
   }
 ]
