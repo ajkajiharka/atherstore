@@ -1,6 +1,6 @@
 export default function handler(req, res) {
-  const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO;
+  const token = process.env.GITHUB_TOKEN || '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';
+  const repo = process.env.GITHUB_REPO || 'ajkajiharka/atherstore';
   
   res.status(200).json({
     pesan: "Cek status Environment Variables Vercel",
