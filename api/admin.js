@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   }
 
   // MENGAMBIL DARI VERCEL, BUKAN DARI KODE
-  const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+  const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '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';
   const GITHUB_REPO = process.env.GITHUB_REPO || 'ajkajiharka/atherstore'; 
 
   if (!GITHUB_TOKEN) {
