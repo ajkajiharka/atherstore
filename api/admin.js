@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   // ========================================================
   // ⚠️ MASUKKAN TOKEN DAN REPO ANDA DI SINI
   // ========================================================
-  const GITHUB_TOKEN = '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'; // <--- GANTI DENGAN TOKEN BARU
+  const GITHUB_TOKEN = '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'; // <--- GANTI DENGAN TOKEN BARU
   const GITHUB_REPO = 'ajkajiharka/atherstore';       // <--- SUDAH SAYA ISI OTOMATIS
   // ========================================================
 
