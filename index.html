@@ -167,7 +167,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="cyber-grid"></div>
   <div class="welcome-content">
     <h1 class="glitch" data-text="AETHERSTORE">AETHERSTORE</h1>
-    <p class="welcome-sub">SYSTEM SECURED // V11.2</p>
+    <p class="welcome-sub">SYSTEM SECURED // V11.3</p>
     <div class="fingerprint-box" onclick="scanFingerprint()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 0 0-6 6c0 3.31 2.69 6 6 6s6-2.69 6-6a6 6 0 0 0-6-6zm0 10a4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"/><path d="M12 10a2 2 0 0 0-2 2c0 1.1.9 2 2 2s2-.9 2-2a2 2 0 0 0-2-2z"/></svg>
       <div class="scanner-line"></div>
@@ -207,16 +207,19 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <p>- Jika aplikasi tidak berfungsi, harap hubungi admin melalui menu Request.</p>
 </div>
 
+<!-- PAGE: BERANDA -->
 <div id="page-home" class="page active">
   <div class="section-title">Aplikasi Tersedia</div>
   <div class="grid" id="grid-home"></div>
 </div>
 
+<!-- PAGE: POPULER -->
 <div id="page-popular" class="page">
   <div class="section-title">Top 10 Game Populer</div>
   <div class="rank-list" id="rank-list"></div>
 </div>
 
+<!-- PAGE: KONTAK -->
 <div id="page-contact" class="page">
   <div class="section-title">Hubungi Admin</div>
   <div class="contact-container">
@@ -233,7 +236,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
       </div>
       <div class="contact-deco"></div>
     </a>
-    <a href="mailto:ajkajiharka.com?subject=Request%20APK%20AetherStore" class="contact-card glass" style="text-decoration:none; color:inherit;">
+    <a href="mailto:admin@aetherstore.com?subject=Request%20APK%20AetherStore" class="contact-card glass" style="text-decoration:none; color:inherit;">
       <div class="contact-left">
         <div class="icon-badge icon-email">
           <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -249,6 +252,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </div>
 
+<!-- PAGE: REQUEST APK -->
 <div id="page-request" class="page">
   <div class="section-title">Buat Request APK</div>
   <div class="request-form glass">
@@ -311,11 +315,13 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </div>
 
+<!-- PAGE: OFFLINE -->
 <div id="page-offline" class="page">
   <div class="section-title">Aplikasi Terunduh</div>
   <div class="grid" id="grid-offline"></div>
 </div>
 
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <div class="nav-pill" id="navPill"></div>
   <div class="nav-item active" onclick="switchTab('home', this)">
@@ -338,6 +344,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </nav>
 
+<!-- DETAIL VIEW -->
 <div id="detail">
   <div class="d-header">
     <button class="btn-icon" onclick="document.getElementById('detail').classList.remove('active')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -346,6 +353,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="d-content" id="detailContent"></div>
 </div>
 
+<!-- DOWNLOAD & SCAN SCREEN -->
 <div class="dl-screen" id="dlScreen">
   <div id="scanPhase" class="scan-container">
     <h2 style="text-align:center;margin-bottom:20px;font-size:16px">Memindai Keamanan...</h2>
@@ -376,6 +384,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <button id="btnCancel" style="margin-top:30px;background:var(--card-bg);border:none;color:var(--text);padding:10px 20px;border-radius:8px;font-family:inherit;font-weight:600" onclick="cancelDownload()">Batal</button>
 </div>
 
+<!-- LOGIN MODAL -->
 <div class="modal" id="loginModal">
   <div class="modal-box">
     <h2 style="margin-bottom:8px;font-size:18px">Login AetherStore</h2>
@@ -389,22 +398,28 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 
 <script>
 // ==========================================
-// MENGAMBIL DATA DARI APPS.JSON
+// MENGAMBIL DATA DARI APPS.JSON (DENGAN ERROR HANDLING)
 // ==========================================
-let APPS = []; // Data akan diisi otomatis dari apps.json
+let APPS = [];
 
 async function loadApps() {
   try {
-    const response = await fetch('/apps.json'); // Mengambil file apps.json
-    if (!response.ok) throw new Error('Gagal memuat apps.json');
+    // Menambahkan ?v=Date.now() agar browser tidak menyimpan cache (selalu ambil data baru)
+    const response = await fetch('/apps.json?v=' + Date.now()); 
+    if (!response.ok) throw new Error('File apps.json tidak ditemukan di GitHub.');
+    
     APPS = await response.json();
     
-    // Render setelah data berhasil dimuat
     renderApps();
     renderOffline();
   } catch (error) {
     console.error("Error:", error);
-    document.getElementById('grid-home').innerHTML = '<p style="color:var(--danger);text-align:center;grid-column:1/-1">Gagal memuat data aplikasi. Pastikan file apps.json ada di GitHub.</p>';
+    document.getElementById('grid-home').innerHTML = `
+      <div style="color:var(--danger);text-align:center;grid-column:1/-1;padding:20px;background:rgba(255,0,0,0.1);border-radius:12px;border:1px solid red">
+        <b>Gagal Memuat Aplikasi!</b><br><br>
+        <span style="font-size:12px">${error.message}</span><br><br>
+        <span style="font-size:11px;color:var(--text-dim)">Pastikan format JSON di dalam file <b>apps.json</b> benar. Seringkali ada tanda koma (,) atau tanda kutip (") yang kurang.</span>
+      </div>`;
   }
 }
 
@@ -512,8 +527,12 @@ function switchTab(tabId, el) {
 function renderApps() {
   const searchQ = document.getElementById('searchInput').value.toLowerCase();
   
-  const homeApps = APPS.filter(a => !a.is_coming_soon && !a.is_popular && a.name.toLowerCase().includes(searchQ));
-  document.getElementById('grid-home').innerHTML = homeApps.length > 0 ? homeApps.map(app => createCard(app)).join('') : '<p style="color:var(--text-dim);grid-column:1/-1;text-align:center">Tidak ditemukan.</p>';
+  // LOGIKA DIPERBAIKI: Sekarang SEMUA aplikasi yang is_coming_soon=false muncul di Home
+  const homeApps = APPS.filter(a => !a.is_coming_soon && a.name.toLowerCase().includes(searchQ));
+  
+  document.getElementById('grid-home').innerHTML = homeApps.length > 0 
+    ? homeApps.map(app => createCard(app)).join('') 
+    : '<p style="color:var(--text-dim);grid-column:1/-1;text-align:center">Tidak ada aplikasi yang cocok.</p>';
   
   const popApps = APPS.filter(a => a.is_popular && !a.is_coming_soon).slice(0, 10);
   document.getElementById('rank-list').innerHTML = popApps.map((app, index) => `
@@ -524,20 +543,6 @@ function renderApps() {
         <div class="app-name">${app.name} ${ICO.verified}</div>
         <div style="font-size:11px;color:var(--text-dim)">${app.category}</div>
       </div>
-    </div>
-  `).join('');
-
-  const newsApps = APPS.filter(a => a.is_coming_soon);
-  document.getElementById('news-container').innerHTML = newsApps.map(app => `
-    <div class="news-card glass" style="margin:0 16px 16px;padding:16px;border-radius:12px">
-      <div class="news-badge" style="background:#fff;color:#000;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:800;display:inline-block;margin-bottom:12px">SEGERA RILIS</div>
-      <div class="flex">
-        <div class="app-icon">${app.iconUrl ? `<img src="${app.iconUrl}">` : ICO.default}</div>
-        <div><div class="app-name">${app.name}</div><div style="font-size:11px;color:var(--text-dim)">${app.tagline}</div></div>
-      </div>
-      <div class="screenshots" style="margin-top:12px">${(app.screenshots||[]).map(img => `<img src="${img}" style="height:120px">`).join('')}</div>
-      <p class="app-desc" style="margin:12px 0">${app.desc}</p>
-      <button class="btn-download" style="margin-top:10px" onclick="alert('Aplikasi ini belum rilis!')">Belum Rilis</button>
     </div>
   `).join('');
 }
@@ -567,9 +572,14 @@ function openDetail(id) {
   if (!currentApp) return;
 
   const iconHtml = currentApp.iconUrl ? `<img src="${currentApp.iconUrl}" style="width:100%;height:100%;object-fit:cover">` : ICO.default;
-  const btnHtml = currentApp.is_coming_soon 
-    ? `<button class="btn-download" onclick="alert('Aplikasi ini belum rilis!')" style="background:var(--card-bg);color:var(--text-dim)">Belum Rilis</button>`
-    : `<button class="btn-download" onclick="startScan('${currentApp.id}')">Unduh (${currentApp.size} MB)</button>`;
+  
+  // Logika tombol
+  let btnHtml = '';
+  if (currentApp.is_coming_soon) {
+    btnHtml = `<button class="btn-download" onclick="alert('Aplikasi ini belum rilis!')" style="background:var(--card-bg);color:var(--text-dim)">Belum Rilis</button>`;
+  } else {
+    btnHtml = `<button class="btn-download" onclick="startScan('${currentApp.id}')">Unduh (${currentApp.size} MB)</button>`;
+  }
 
   document.getElementById('detailContent').innerHTML = `
     <div style="text-align:center;margin-bottom:20px">
@@ -590,7 +600,9 @@ function openDetail(id) {
   document.getElementById('detail').classList.add('active');
 }
 
-// SISA FUNGSI OFFLINE, SCAN, DOWNLOAD, REQUEST, INIT TETAP SAMA SEPERTI SEBELUMNYA...
+// ==========================================
+// OFFLINE, SCAN, DOWNLOAD, REQUEST (TIDAK DIUBAH)
+// ==========================================
 function saveToOffline(app) {
   let offline = JSON.parse(localStorage.getItem('offlineApps') || '[]');
   if(!offline.find(a => a.id === app.id)) {
@@ -730,7 +742,7 @@ window.onload = () => {
 };
 
 checkAuth();
-loadApps(); // <--- Ini fungsi baru untuk memuat dari apps.json
+loadApps(); // <--- Memuat data dari apps.json
 </script>
 </body>
 </html>
