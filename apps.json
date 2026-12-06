@@ -32,6 +32,22 @@
     "is_coming_soon": true
   },
   {
+    "id": "cyberpun1k",
+    "name": "Cyberpunk 2078 Mobile",
+    "tagline": "Open World RPG28",
+    "desc": "Game RPG masa depan dengan grafis memukau dan cerita yang epik.",
+    "version": "v1.0",
+    "size": 1200,
+    "category": "Game",
+    "link": "https://www.mediafire.com/file/CONTOH456/cyberpunk.apk/file",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&q=80"
+    ],
+    "iconUrl": "https://files.catbox.moe/8f8f8f.png",
+    "is_popular": true,
+    "is_coming_soon": true
+  },
+  {
     "id": "lumen-editor",
     "name": "Lumen Editor",
     "tagline": "Editor Foto Sinematik",
