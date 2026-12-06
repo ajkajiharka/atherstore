@@ -5,16 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <title>AetherStore — Premium App Store</title>
-<!-- Font Kotak-kotak (JetBrains Mono) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
-<!-- Library untuk Render QR Code & Download Gambar -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-/* ==========================================
-   THEME VARIABLES (DARK & LIGHT)
-   ========================================== */
 :root {
   --bg: #000000;
   --text: #ffffff;
@@ -35,12 +30,9 @@
   --nav-bg: rgba(255,255,255,0.8);
   --card-bg: rgba(0,0,0,0.05);
 }
-
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:100px;transition:background 0.3s,color 0.3s}
-
-/* BACKGROUND & ANIMATIONS */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
 .blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;will-change:transform}
 .b1{width:55vmax;height:55vmax;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);top:-25%;left:-15%;animation:float 22s ease-in-out infinite}
@@ -49,8 +41,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-4%) scale(1.08)}66%{transform:translate(-5%,5%) scale(.95)}}
 @keyframes spin{100%{transform:rotate(360deg)}}
 @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-
-/* WELCOME SCREEN */
 #welcome{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,transform .8s;overflow:hidden}
 #welcome.hide{opacity:0;transform:scale(1.1);pointer-events:none}
 .cyber-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;perspective:500px;animation:gridMove 4s linear infinite;z-index:0}
@@ -71,13 +61,9 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 #welcome.scanning .fingerprint-box{border-style:solid;border-color:#fff}
 @keyframes scanAnim{0%{top:0}100%{top:100%}}
 .welcome-status{font-size:10px;color:#888;margin-top:20px;letter-spacing:1px}
-
-/* UTILS & GLASS */
 .glass{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass-border);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 40px rgba(0,0,0,.1)}
 .flex{display:flex;align-items:center;gap:10px}
 .hidden{display:none!important}
-
-/* TOPBAR & SEARCH */
 .topbar{position:sticky;top:0;z-index:50;padding:16px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);transition:background 0.3s}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-1px;color:var(--text)}
 .brand svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
@@ -85,18 +71,13 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .btn-icon{background:var(--card-bg);border:1px solid var(--glass-border);color:var(--text);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
 .profile-btn{display:flex;align-items:center;gap:8px;background:var(--card-bg);padding:6px 12px;border-radius:8px;cursor:pointer;border:1px solid var(--glass-border);color:var(--text)}
 .profile-img{width:24px;height:24px;border-radius:4px;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
-
 .search-wrap{margin:0 16px 16px;padding:12px 16px;display:flex;align-items:center;gap:10px;border-radius:12px}
 .search-wrap input{flex:1;background:none;border:none;color:var(--text);font-family:inherit;font-size:14px;outline:none}
 .search-wrap svg{width:18px;height:18px;color:var(--text-dim)}
-
-/* WARNING BOX */
 .warn-box{margin:0 16px 16px;padding:16px;border-radius:12px;border-left:3px solid var(--danger);background:var(--card-bg)}
 .warn-box h3{color:var(--danger);font-size:12px;font-weight:800;margin-bottom:8px}
 .warn-box p{font-size:11px;color:var(--text-dim);margin-bottom:4px;line-height:1.5}
 .warn-box p:last-child{margin-bottom:0}
-
-/* PAGES & GRID */
 .page{display:none;animation:fadeIn .3s}
 .page.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -111,48 +92,16 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .app-desc{font-size:12px;color:var(--text-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chip{padding:4px 8px;border-radius:4px;background:var(--card-bg);font-size:10px;font-weight:600;color:var(--text-dim)}
 .verified{width:14px;height:14px;color:var(--text)}
-
-/* BOTTOM NAV iOS LIQUID GLASS */
 .bottom-nav{position:fixed;bottom:16px;left:16px;right:16px;z-index:80;display:flex;justify-content:space-around;padding:8px;background:var(--nav-bg);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid var(--glass-border);border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
 .nav-pill{position:absolute;height:calc(100% - 16px);top:8px;background:var(--card-bg);border-radius:16px;transition:all 0.35s cubic-bezier(0.2,0.8,0.2,1);z-index:-1;border:1px solid var(--glass-border)}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-dim);font-size:10px;font-weight:600;cursor:pointer;padding:8px 0;position:relative;z-index:1;transition:.2s}
 .nav-item.active{color:var(--text)}
 .nav-item svg{width:20px;height:20px}
-
-/* KOTAK KUNING TENGAH (BARU) */
-.nav-center-highlight {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: translateY(-12px); /* Efek melayang */
-}
-.yellow-box {
-  background: var(--gold);
-  border-radius: 12px;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4), inset 0 2px 0 rgba(255,255,255,0.5);
-  margin-bottom: 4px;
-  transition: transform 0.2s;
-}
+.nav-center-highlight {display: flex;flex-direction: column;align-items: center;justify-content: center;transform: translateY(-12px);}
+.yellow-box {background: var(--gold);border-radius: 12px;width: 48px;height: 48px;display: flex;align-items: center;justify-content: center;box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4), inset 0 2px 0 rgba(255,255,255,0.5);margin-bottom: 4px;transition: transform 0.2s;}
 .yellow-box:active { transform: scale(0.9); }
-.yellow-box svg {
-  width: 24px;
-  height: 24px;
-  color: #000; /* Ikon hitam agar kontras dengan kuning */
-  stroke: #000;
-}
-.nav-center-highlight span {
-  color: var(--text);
-  font-size: 10px;
-  font-weight: 800;
-}
-
-/* DETAIL VIEW */
+.yellow-box svg {width: 24px;height: 24px;color: #000;stroke: #000;}
+.nav-center-highlight span {color: var(--text);font-size: 10px;font-weight: 800;}
 #detail{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:.4s;display:flex;flex-direction:column}
 #detail.active{transform:translateY(0)}
 .d-header{position:sticky;top:0;padding:16px;background:var(--bg);border-bottom:1px solid var(--glass-border);display:flex;gap:16px;align-items:center;z-index:10}
@@ -163,8 +112,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .meta-item span:first-child{color:var(--text-dim);display:block;font-size:10px;margin-bottom:4px}
 .meta-item span:last-child{font-weight:700;color:var(--text)}
 .btn-download{width:100%;padding:16px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:800;font-family:inherit;border:none;cursor:pointer;margin-top:20px;display:flex;justify-content:center;align-items:center;gap:10px}
-
-/* REQUEST CARD PAGE */
 .request-form{margin:0 16px 16px;padding:20px;border-radius:16px;display:flex;flex-direction:column;gap:12px}
 .req-input{width:100%;padding:12px;background:var(--card-bg);border:1px solid var(--glass-border);border-radius:8px;color:var(--text);font-family:inherit;outline:none;font-size:13px}
 .req-input::placeholder{color:var(--text-dim)}
@@ -178,77 +125,22 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .card-value{font-size:16px;font-weight:700}
 .card-footer{margin-top:24px;padding-top:16px;border-top:1px dashed rgba(255,255,255,0.2);display:flex;justify-content:space-between;align-items:center;font-size:10px;position:relative;z-index:1}
 .btn-card-dl{width:100%;max-width:400px;margin:16px auto 0;padding:16px;border-radius:12px;background:var(--gold);color:#000;font-size:14px;font-weight:800;border:none;cursor:pointer;display:block}
-
-/* ==========================================
-   HALAMAN KONTAK (BARU & SUPER KECE)
-   ========================================== */
 .contact-container { padding: 16px; }
-.contact-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 24px;
-  border-radius: 20px;
-  margin-bottom: 16px;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s;
-}
+.contact-card {display: flex;align-items: center;gap: 20px;padding: 24px;border-radius: 20px;margin-bottom: 16px;position: relative;overflow: hidden;transition: transform 0.2s;}
 .contact-card:active { transform: scale(0.98); }
-.contact-left {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-  justify-content: center;
-  min-width: 70px;
-}
-.icon-badge {
-  width: 50px;
-  height: 50px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 8px 20px rgba(0,0,0,0.2);
-}
-.icon-wa { background: #25D366; } /* Warna khas WhatsApp */
-.icon-email { background: #EA4335; } /* Warna khas Gmail */
+.contact-left {display: flex;flex-direction: column;gap: 12px;align-items: center;justify-content: center;min-width: 70px;}
+.icon-badge {width: 50px;height: 50px;border-radius: 16px;display: flex;align-items: center;justify-content: center;box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 8px 20px rgba(0,0,0,0.2);}
+.icon-wa { background: #25D366; }
+.icon-email { background: #EA4335; }
 .icon-badge svg { width: 28px; height: 28px; fill: #fff; }
 .contact-right h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
 .contact-right p { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; }
-.btn-contact {
-  display: inline-block;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  background: var(--text);
-  color: var(--bg);
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  text-align: center;
-}
-.contact-deco {
-  position: absolute;
-  right: -20px;
-  bottom: -20px;
-  width: 100px;
-  height: 100px;
-  background: var(--text);
-  opacity: 0.03;
-  border-radius: 50%;
-}
-
-/* MODALS */
+.btn-contact {display: inline-block;padding: 10px 18px;border-radius: 8px;font-size: 12px;font-weight: 800;text-decoration: none;background: var(--text);color: var(--bg);border: none;cursor: pointer;width: 100%;text-align: center;}
+.contact-deco {position: absolute;right: -20px;bottom: -20px;width: 100px;height: 100px;background: var(--text);opacity: 0.03;border-radius: 50%;}
 .modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.active{display:flex}
 .modal-box{width:100%;max-width:350px;background:var(--bg);border:1px solid var(--glass-border);border-radius:16px;padding:24px;text-align:center;animation:pop .3s;color:var(--text)}
 .login-btn{width:100%;padding:14px;border-radius:8px;border:1px solid var(--glass-border);background:var(--card-bg);color:var(--text);font-family:inherit;font-weight:700;font-size:14px;margin-bottom:12px;cursor:pointer}
-
-/* DOWNLOAD & SCAN SCREEN */
 .dl-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.3s;padding:20px;color:var(--text)}
 .dl-screen.active{opacity:1;pointer-events:auto}
 .scan-container{width:100%;max-width:350px;margin-bottom:30px}
@@ -275,7 +167,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="cyber-grid"></div>
   <div class="welcome-content">
     <h1 class="glitch" data-text="AETHERSTORE">AETHERSTORE</h1>
-    <p class="welcome-sub">SYSTEM SECURED // V11.1</p>
+    <p class="welcome-sub">SYSTEM SECURED // V11.2</p>
     <div class="fingerprint-box" onclick="scanFingerprint()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 0 0-6 6c0 3.31 2.69 6 6 6s6-2.69 6-6a6 6 0 0 0-6-6zm0 10a4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"/><path d="M12 10a2 2 0 0 0-2 2c0 1.1.9 2 2 2s2-.9 2-2a2 2 0 0 0-2-2z"/></svg>
       <div class="scanner-line"></div>
@@ -286,24 +178,15 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
 
-<!-- TOPBAR -->
 <header class="topbar">
   <div class="brand">
-    <!-- Logo Awan Unduh -->
-    <svg viewBox="0 0 24 24">
-      <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2" fill="none"/>
-      <path d="M16.5 16.5H8a4.5 4.5 0 1 1 4.3-5.8h.7a3 3 0 1 1 3.5 4.3Z" stroke="currentColor" stroke-width="2" fill="none"/>
-      <path d="M12 11v5" stroke="currentColor" stroke-width="2"/>
-      <path d="m9.5 14 2.5 2.5 2.5-2.5" stroke="currentColor" stroke-width="2"/>
-    </svg>
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16.5 16.5H8a4.5 4.5 0 1 1 4.3-5.8h.7a3 3 0 1 1 3.5 4.3Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 11v5" stroke="currentColor" stroke-width="2"/><path d="m9.5 14 2.5 2.5 2.5-2.5" stroke="currentColor" stroke-width="2"/></svg>
     AetherStore
   </div>
   <div class="topbar-actions">
-    <!-- Tombol Tema -->
     <button class="btn-icon" onclick="toggleTheme()" id="themeBtn">
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
     </button>
-    <!-- Profil -->
     <div class="profile-btn" id="profileBtn" onclick="openLogin()">
       <div class="profile-img" id="profileInitial">?</div>
       <span id="profileName" style="font-size:11px;font-weight:600">Login</span>
@@ -311,13 +194,11 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </header>
 
-<!-- SEARCH BAR -->
 <div class="search-wrap glass">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
   <input type="text" id="searchInput" placeholder="Cari aplikasi di sini..." oninput="renderApps()">
 </div>
 
-<!-- WARNING BOX -->
 <div class="warn-box">
   <h3>JANGAN REQUEST APK JUDI</h3>
   <p>- Semua request aplikasi judi online akan langsung ditolak oleh admin.</p>
@@ -326,25 +207,20 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <p>- Jika aplikasi tidak berfungsi, harap hubungi admin melalui menu Request.</p>
 </div>
 
-<!-- PAGE: BERANDA -->
 <div id="page-home" class="page active">
   <div class="section-title">Aplikasi Tersedia</div>
   <div class="grid" id="grid-home"></div>
 </div>
 
-<!-- PAGE: POPULER -->
 <div id="page-popular" class="page">
   <div class="section-title">Top 10 Game Populer</div>
   <div class="rank-list" id="rank-list"></div>
 </div>
 
-<!-- PAGE: KONTAK (BARU) -->
 <div id="page-contact" class="page">
   <div class="section-title">Hubungi Admin</div>
   <div class="contact-container">
-    
-    <!-- Kartu WhatsApp -->
-    <a href="https://wa.me/6288131686806?text=Halo%20Admin%20AetherStore,%20saya%20ingin%20request%20APK" target="_blank" class="contact-card glass" style="text-decoration:none; color:inherit;">
+    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20AetherStore,%20saya%20ingin%20request%20APK" target="_blank" class="contact-card glass" style="text-decoration:none; color:inherit;">
       <div class="contact-left">
         <div class="icon-badge icon-wa">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -357,9 +233,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
       </div>
       <div class="contact-deco"></div>
     </a>
-
-    <!-- Kartu Email -->
-    <a href="mailto:ajkajiharka@gmail.com?subject=Request%20APK%20AetherStore" class="contact-card glass" style="text-decoration:none; color:inherit;">
+    <a href="mailto:ajkajiharka.com?subject=Request%20APK%20AetherStore" class="contact-card glass" style="text-decoration:none; color:inherit;">
       <div class="contact-left">
         <div class="icon-badge icon-email">
           <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -372,11 +246,9 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
       </div>
       <div class="contact-deco"></div>
     </a>
-
   </div>
 </div>
 
-<!-- PAGE: REQUEST APK -->
 <div id="page-request" class="page">
   <div class="section-title">Buat Request APK</div>
   <div class="request-form glass">
@@ -439,42 +311,33 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </div>
 
-<!-- PAGE: OFFLINE -->
 <div id="page-offline" class="page">
   <div class="section-title">Aplikasi Terunduh</div>
   <div class="grid" id="grid-offline"></div>
 </div>
 
-<!-- BOTTOM NAV (DENGAN KOTAK KUNING TENGAH) -->
 <nav class="bottom-nav">
   <div class="nav-pill" id="navPill"></div>
-  
   <div class="nav-item active" onclick="switchTab('home', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home
   </div>
-  
   <div class="nav-item" onclick="switchTab('popular', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Populer
   </div>
-
-  <!-- TENGAH: KOTAK KUNING -->
   <div class="nav-item nav-center-highlight" onclick="switchTab('contact', this)">
     <div class="yellow-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     </div>
     <span>Kontak</span>
   </div>
-
   <div class="nav-item" onclick="switchTab('request', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Request
   </div>
-
   <div class="nav-item" onclick="switchTab('offline', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Offline
   </div>
 </nav>
 
-<!-- DETAIL VIEW -->
 <div id="detail">
   <div class="d-header">
     <button class="btn-icon" onclick="document.getElementById('detail').classList.remove('active')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -483,7 +346,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="d-content" id="detailContent"></div>
 </div>
 
-<!-- DOWNLOAD & SCAN SCREEN -->
 <div class="dl-screen" id="dlScreen">
   <div id="scanPhase" class="scan-container">
     <h2 style="text-align:center;margin-bottom:20px;font-size:16px">Memindai Keamanan...</h2>
@@ -514,7 +376,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <button id="btnCancel" style="margin-top:30px;background:var(--card-bg);border:none;color:var(--text);padding:10px 20px;border-radius:8px;font-family:inherit;font-weight:600" onclick="cancelDownload()">Batal</button>
 </div>
 
-<!-- LOGIN MODAL -->
 <div class="modal" id="loginModal">
   <div class="modal-box">
     <h2 style="margin-bottom:8px;font-size:18px">Login AetherStore</h2>
@@ -528,22 +389,24 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 
 <script>
 // ==========================================
-// DATA APLIKASI (DENGAN ICON CATBOX)
+// MENGAMBIL DATA DARI APPS.JSON
 // ==========================================
-const APPS = [
-  { id: "g1", name: "Cyberpunk 2077 Mobile", tagline: "Open World RPG", desc: "Game RPG masa depan.", version: "v1.0", size: 1200, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g2", name: "GTA VI Mobile", tagline: "Action Adventure", desc: "Game open world legendaris.", version: "v1.0", size: 3000, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g3", name: "Minecraft Premium", tagline: "Sandbox Game", desc: "Bangun dunia impianmu.", version: "v1.21", size: 800, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g4", name: "Free Fire Mod", tagline: "Battle Royale", desc: "Survival game 50 pemain.", version: "v1.0", size: 600, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g5", name: "PUBG Mobile", tagline: "Battle Royale", desc: "Game tembak-menembak.", version: "v3.0", size: 900, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g6", name: "Clash of Clans", tagline: "Strategy", desc: "Bangun pasukan dan klan.", version: "v16.0", size: 300, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g7", name: "Efootball 2024", tagline: "Sports", desc: "Game sepak bola realistis.", version: "v8.0", size: 1800, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g8", name: "Among Us", tagline: "Party Game", desc: "Temukan impostor di kapal.", version: "v1.0", size: 150, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g9", name: "Stumble Guys", tagline: "Battle Royale", desc: "Lari dan jatuhkan musuh.", version: "v1.0", size: 400, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "g10", name: "Roblox", tagline: "Platform Game", desc: "Mainkan jutaan game buatan user.", version: "v1.0", size: 500, category: "Game", link: "#", screenshots: [], iconUrl: "https://files.catbox.moe/8f8f8f.png", is_popular: true, is_coming_soon: false },
-  { id: "app1", name: "Aether VPN Pro", tagline: "Premium App", desc: "VPN super cepat tanpa batas.", version: "v5.0", size: 45, category: "Tools", link: "https://www.mediafire.com/file/CONTOH123/vpn.apk/file", screenshots: ["https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80"], iconUrl: "", is_popular: false, is_coming_soon: false },
-  { id: "lumen", name: "Lumen Editor", tagline: "Editor foto sinematik", desc: "Editor foto dengan filter sinematik. Akan segera hadir!", version: "v1.0", size: 76, category: "Fotografi", link: "#", screenshots: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80"], iconUrl: "", is_popular: false, is_coming_soon: true }
-];
+let APPS = []; // Data akan diisi otomatis dari apps.json
+
+async function loadApps() {
+  try {
+    const response = await fetch('/apps.json'); // Mengambil file apps.json
+    if (!response.ok) throw new Error('Gagal memuat apps.json');
+    APPS = await response.json();
+    
+    // Render setelah data berhasil dimuat
+    renderApps();
+    renderOffline();
+  } catch (error) {
+    console.error("Error:", error);
+    document.getElementById('grid-home').innerHTML = '<p style="color:var(--danger);text-align:center;grid-column:1/-1">Gagal memuat data aplikasi. Pastikan file apps.json ada di GitHub.</p>';
+  }
+}
 
 const ICO = {
   default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>`,
@@ -555,7 +418,7 @@ let downloadTimer = null;
 let userSession = JSON.parse(localStorage.getItem('aetherUser')) || null;
 
 // ==========================================
-// THEME TOGGLE
+// THEME TOGGLE & WELCOME & LOGIN
 // ==========================================
 function toggleTheme() {
   const isLight = document.body.getAttribute('data-theme') === 'light';
@@ -569,15 +432,11 @@ function toggleTheme() {
     document.getElementById('themeIcon').innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
   }
 }
-// Load Theme on Start
 if (localStorage.getItem('theme') === 'light') {
   document.body.setAttribute('data-theme', 'light');
   document.getElementById('themeIcon').innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
 }
 
-// ==========================================
-// WELCOME SCREEN LOGIC
-// ==========================================
 function scanFingerprint() {
   if(document.getElementById('welcome').classList.contains('scanning')) return;
   document.getElementById('welcome').classList.add('scanning');
@@ -589,9 +448,6 @@ function scanFingerprint() {
   }, 1500);
 }
 
-// ==========================================
-// AUTH & LOGIN
-// ==========================================
 function checkAuth() {
   if (userSession) {
     document.getElementById('profileName').textContent = userSession.name;
@@ -622,20 +478,18 @@ function logout() {
 }
 
 // ==========================================
-// NAVIGASI & SEARCH
+// NAVIGASI & RENDER (BACA DARI APPS.JSON)
 // ==========================================
 function switchTab(tabId, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(`page-${tabId}`).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   
-  // Handle Yellow Box highlight
   if (el.classList.contains('nav-center-highlight')) {
     el.querySelector('span').style.color = 'var(--text)';
-    el.querySelector('.yellow-box').style.transform = 'scale(1.1)'; // Efek pop
+    el.querySelector('.yellow-box').style.transform = 'scale(1.1)';
     setTimeout(() => el.querySelector('.yellow-box').style.transform = 'translateY(-12px)', 200);
   } else {
-    // Reset yellow box if not active
     const center = document.querySelector('.nav-center-highlight');
     center.querySelector('span').style.color = 'var(--text-dim)';
     center.querySelector('.yellow-box').style.transform = 'translateY(-12px)';
@@ -644,7 +498,6 @@ function switchTab(tabId, el) {
   el.classList.add('active');
   
   const pill = document.getElementById('navPill');
-  // Hide pill if contact is selected (because yellow box handles it)
   if (el.classList.contains('nav-center-highlight')) {
     pill.style.opacity = '0';
   } else {
@@ -673,6 +526,20 @@ function renderApps() {
       </div>
     </div>
   `).join('');
+
+  const newsApps = APPS.filter(a => a.is_coming_soon);
+  document.getElementById('news-container').innerHTML = newsApps.map(app => `
+    <div class="news-card glass" style="margin:0 16px 16px;padding:16px;border-radius:12px">
+      <div class="news-badge" style="background:#fff;color:#000;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:800;display:inline-block;margin-bottom:12px">SEGERA RILIS</div>
+      <div class="flex">
+        <div class="app-icon">${app.iconUrl ? `<img src="${app.iconUrl}">` : ICO.default}</div>
+        <div><div class="app-name">${app.name}</div><div style="font-size:11px;color:var(--text-dim)">${app.tagline}</div></div>
+      </div>
+      <div class="screenshots" style="margin-top:12px">${(app.screenshots||[]).map(img => `<img src="${img}" style="height:120px">`).join('')}</div>
+      <p class="app-desc" style="margin:12px 0">${app.desc}</p>
+      <button class="btn-download" style="margin-top:10px" onclick="alert('Aplikasi ini belum rilis!')">Belum Rilis</button>
+    </div>
+  `).join('');
 }
 
 function createCard(app) {
@@ -695,9 +562,6 @@ function createCard(app) {
   `;
 }
 
-// ==========================================
-// DETAIL APLIKASI
-// ==========================================
 function openDetail(id) {
   currentApp = APPS.find(a => a.id === id);
   if (!currentApp) return;
@@ -726,9 +590,7 @@ function openDetail(id) {
   document.getElementById('detail').classList.add('active');
 }
 
-// ==========================================
-// OFFLINE / TERUNDUH
-// ==========================================
+// SISA FUNGSI OFFLINE, SCAN, DOWNLOAD, REQUEST, INIT TETAP SAMA SEPERTI SEBELUMNYA...
 function saveToOffline(app) {
   let offline = JSON.parse(localStorage.getItem('offlineApps') || '[]');
   if(!offline.find(a => a.id === app.id)) {
@@ -766,10 +628,6 @@ function deleteOffline(id) {
   localStorage.setItem('offlineApps', JSON.stringify(offline));
   renderOffline();
 }
-
-// ==========================================
-// SCAN & DOWNLOAD LOGIC (TIDAK DIUBAH)
-// ==========================================
 function startScan(id) {
   currentApp = APPS.find(a => a.id === id);
   if (!currentApp) return;
@@ -780,9 +638,7 @@ function startScan(id) {
   document.getElementById('installPhase').style.display = 'none';
   document.getElementById('btnCancel').style.display = 'block';
   document.getElementById('dlAppName').textContent = `Mengunduh ${currentApp.name}`;
-  
   for(let i=1; i<=10; i++) document.getElementById(`scan-${i}`).className = 'scan-item';
-
   let step = 1;
   function runScan() {
     if (step > 10) {
@@ -803,7 +659,6 @@ function startScan(id) {
   }
   runScan();
 }
-
 function simulateDownload() {
   let progress = 0;
   const fill = document.getElementById('progressFill');
@@ -811,7 +666,6 @@ function simulateDownload() {
   const statusText = document.getElementById('dlStatus');
   const conn = navigator.connection || { downlink: 10 };
   const speed = Math.max(1, conn.downlink); 
-
   downloadTimer = setInterval(() => {
     progress += Math.random() * (speed > 5 ? 4 : 1.5);
     if (progress > 100) progress = 100;
@@ -819,7 +673,6 @@ function simulateDownload() {
     percentText.textContent = Math.floor(progress) + '%';
     const mbDownloaded = ((progress / 100) * currentApp.size).toFixed(1);
     statusText.textContent = `${mbDownloaded} MB dari ${currentApp.size} MB`;
-
     if (progress >= 100) {
       clearInterval(downloadTimer);
       saveToOffline(currentApp);
@@ -834,42 +687,26 @@ function simulateDownload() {
     }
   }, 200);
 }
-function cancelDownload() {
-  clearInterval(downloadTimer);
-  document.getElementById('dlScreen').classList.remove('active');
-}
-
-// ==========================================
-// REQUEST CARD LOGIC
-// ==========================================
-function toggleReqDate() {
-  const status = document.getElementById('reqStatus').value;
-  document.getElementById('reqDate').classList.toggle('hidden', status !== 'date');
-}
-
+function cancelDownload() { clearInterval(downloadTimer); document.getElementById('dlScreen').classList.remove('active'); }
+function toggleReqDate() { const status = document.getElementById('reqStatus').value; document.getElementById('reqDate').classList.toggle('hidden', status !== 'date'); }
 function generateRequestCard() {
   const name = document.getElementById('reqName').value;
   const ver = document.getElementById('reqVer').value;
   const dev = document.getElementById('reqDev').value;
   const status = document.getElementById('reqStatus').value;
   const date = document.getElementById('reqDate').value;
-  
   if(!name || !ver || !dev) return alert("Lengkapi semua data terlebih dahulu!");
-  
   let rilisText = "Yes (Siap Rilis)";
   if(status === 'date') {
     if(!date) return alert("Pilih tanggal rilis!");
     rilisText = new Date(date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
   }
-  
   document.getElementById('cardName').textContent = name;
   document.getElementById('cardVer').textContent = ver;
   document.getElementById('cardDev').textContent = dev;
   document.getElementById('cardRilis').textContent = rilisText;
-  
   document.getElementById('requestCardContainer').classList.remove('hidden');
 }
-
 function downloadRequestCard() {
   const card = document.getElementById('requestCard');
   html2canvas(card, { scale: 2, backgroundColor: null }).then(canvas => {
@@ -880,28 +717,20 @@ function downloadRequestCard() {
   });
 }
 
-// ==========================================
-// INIT
-// ==========================================
 window.onload = () => {
   const activeNav = document.querySelector('.nav-item.active');
   const center = document.querySelector('.nav-center-highlight');
-  
   if (activeNav && !activeNav.classList.contains('nav-center-highlight')) {
     const pill = document.getElementById('navPill');
     pill.style.left = activeNav.offsetLeft + 'px';
     pill.style.width = activeNav.offsetWidth + 'px';
   }
-  
-  // Setup Yellow Box
   center.querySelector('span').style.color = 'var(--text-dim)';
   center.querySelector('.yellow-box').style.transform = 'translateY(-12px)';
 };
 
 checkAuth();
-renderApps();
-renderOffline();
-loadApps();
+loadApps(); // <--- Ini fungsi baru untuk memuat dari apps.json
 </script>
 </body>
 </html>
