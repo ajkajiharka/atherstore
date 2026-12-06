@@ -25,7 +25,7 @@
     "screenshots": ["https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80"],
     "iconUrl": "",
     "is_popular": false,
-    "is_coming_soon": false
+    "is_coming_soon": true
   },
   {
     "id": "lumen",
