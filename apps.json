@@ -1,43 +1,49 @@
 [
   {
-    "id": "g1",
+    "id": "vpn-pro",
+    "name": "Aether VPN Pro",
+    "tagline": "Premium & Cepat",
+    "desc": "VPN super cepat tanpa batas kuota. Bebas akses internet tanpa hambatan.",
+    "version": "v5.0",
+    "size": 45,
+    "category": "Tools",
+    "link": "https://www.mediafire.com/file/CONTOH123/vpn.apk/file",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80"
+    ],
+    "iconUrl": "https://files.catbox.moe/8f8f8f.png",
+    "is_popular": false,
+    "is_coming_soon": false
+  },
+  {
+    "id": "cyberpunk",
     "name": "Cyberpunk 2077 Mobile",
     "tagline": "Open World RPG",
-    "desc": "Game RPG masa depan.",
+    "desc": "Game RPG masa depan dengan grafis memukau dan cerita yang epik.",
     "version": "v1.0",
     "size": 1200,
     "category": "Game",
-    "link": "#",
-    "screenshots": [],
+    "link": "https://www.mediafire.com/file/CONTOH456/cyberpunk.apk/file",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&q=80"
+    ],
     "iconUrl": "https://files.catbox.moe/8f8f8f.png",
     "is_popular": true,
     "is_coming_soon": true
   },
   {
-    "id": "app1",
-    "name": "Aether VPN Pro",
-    "tagline": "Premium App",
-    "desc": "VPN super cepat tanpa batas.",
-    "version": "v5.0",
-    "size": 45,
-    "category": "Tools",
-    "link": "https://www.mediafire.com/file/CONTOH123/vpn.apk/file",
-    "screenshots": ["https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80"],
-    "iconUrl": "https://catbox.com",
-    "is_popular": false,
-    "is_coming_soon": true
-  },
-  {
-    "id": "lumen",
+    "id": "lumen-editor",
     "name": "Lumen Editor",
-    "tagline": "Editor foto sinematik",
-    "desc": "Editor foto dengan filter sinematik. Akan segera hadir!",
+    "tagline": "Editor Foto Sinematik",
+    "desc": "Editor foto dengan filter sinematik. Akan segera hadir di AetherStore!",
     "version": "v1.0",
     "size": 76,
     "category": "Fotografi",
     "link": "#",
-    "screenshots": ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80"],
-    "iconUrl": "",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80"
+    ],
+    "iconUrl": "https://files.catbox.moe/8f8f8f.png",
     "is_popular": false,
     "is_coming_soon": true
   }
