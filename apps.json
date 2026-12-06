@@ -1,38 +1,44 @@
 [
   {
-    "id": "auralys-123",
-    "name": "PrismaDex4",
-    "tagline": "Pemutar audio premium",
-    "desc": "Pemutar musik dengan equalizer 10-band, dukungan lossless FLAC/ALAC.",
-    "version": "v2.4.1",
-    "size": 48,
-    "category": "Multimedia",
-    "link": "https://www.mediafire.com/file/9ose23akj3w2jkr/com.GelinixEngine%20.PrismaDex-4.apk/file",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&q=80"
-    ],
-    "info_rilis": "2011",
-    "info_android": "10+",
-    "info_updated": "12 Desember 2026",
-    "info_kompatibel": "Perangkat Anda berfungsi",
-    "is_published": true,
-    "release_date": ""
+    "id": "g1",
+    "name": "Cyberpunk 2077 Mobile",
+    "tagline": "Open World RPG",
+    "desc": "Game RPG masa depan.",
+    "version": "v1.0",
+    "size": 1200,
+    "category": "Game",
+    "link": "#",
+    "screenshots": [],
+    "iconUrl": "https://files.catbox.moe/8f8f8f.png",
+    "is_popular": true,
+    "is_coming_soon": false
   },
   {
-    "id": "lumen-456",
-    "name": "Lumen",
+    "id": "app1",
+    "name": "Aether VPN Pro",
+    "tagline": "Premium App",
+    "desc": "VPN super cepat tanpa batas.",
+    "version": "v5.0",
+    "size": 45,
+    "category": "Tools",
+    "link": "https://www.mediafire.com/file/CONTOH123/vpn.apk/file",
+    "screenshots": ["https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80"],
+    "iconUrl": "",
+    "is_popular": false,
+    "is_coming_soon": false
+  },
+  {
+    "id": "lumen",
+    "name": "Lumen Editor",
     "tagline": "Editor foto sinematik",
-    "desc": "Editor foto dengan filter sinematik. Segera hadir di AetherStore!",
+    "desc": "Editor foto dengan filter sinematik. Akan segera hadir!",
     "version": "v1.0",
     "size": 76,
     "category": "Fotografi",
     "link": "#",
-    "screenshots": [],
-    "info_rilis": "2026",
-    "info_android": "12+",
-    "info_updated": "1 Januari 2027",
-    "info_kompatibel": "Android 12 ke atas",
-    "is_published": false,
-    "release_date": "2027-01-01T10:00:00"
+    "screenshots": ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80"],
+    "iconUrl": "",
+    "is_popular": false,
+    "is_coming_soon": true
   }
 ]
