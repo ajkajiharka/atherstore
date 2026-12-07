@@ -62,21 +62,5 @@
     "iconUrl": "https://files.catbox.moe/8f8f8f.png",
     "is_popular": false,
     "is_coming_soon": true
-  },
-  {
-    "id": "Auvalys-872",
-    "name": "Auvalys",
-    "tagline": "Cepat",
-    "desc": "Aplikasi music",
-    "version": "5.2.1",
-    "size": 56.1,
-    "category": "Music",
-    "link": "https://auvalys.com",
-    "screenshots": [
-      "https://"
-    ],
-    "iconUrl": "",
-    "is_popular": true,
-    "is_coming_soon": true
   }
 ]
