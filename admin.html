@@ -6,223 +6,43 @@
 <title>AetherStore — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* ==========================================
-   TEMA 1: LIQUID GLASS (DEFAULT)
-   ========================================== */
 :root {
-  --bg: #000000;
-  --panel-bg: rgba(20, 20, 20, 0.6);
-  --text: #ffffff;
-  --text-dim: #888888;
-  --border: rgba(255, 255, 255, 0.1);
-  --primary: #ffffff;
-  --primary-text: #000000;
-  --danger: #ff4444;
-  --success: #44ff44;
-  --font-head: 'Inter', sans-serif;
-  --font-body: 'JetBrains Mono', monospace;
-  --glass: blur(20px) saturate(150%);
+  --bg: #000000; --panel-bg: rgba(20, 20, 20, 0.6); --text: #ffffff; --text-dim: #888888;
+  --border: rgba(255, 255, 255, 0.1); --primary: #ffffff; --primary-text: #000000;
+  --danger: #ff4444; --success: #44ff44; --font-head: 'Inter', sans-serif;
+  --font-body: 'JetBrains Mono', monospace; --glass: blur(20px) saturate(150%);
 }
-
-/* 
-   CARA GANTI TEMA: 
-   Hapus komentar (//) pada salah satu tema di bawah ini.
-*/
-
-/* TEMA 2: CYBER TERMINAL
-[data-theme="cyber"] {
-  --bg: #050505;
-  --panel-bg: #111111;
-  --text: #00ff00;
-  --text-dim: #008800;
-  --border: #00ff00;
-  --primary: #00ff00;
-  --primary-text: #000000;
-  --font-head: 'JetBrains Mono', monospace;
-  --glass: none;
-}
-*/
-
-/* TEMA 3: CLEAN NEUMORPHIC
-[data-theme="clean"] {
-  --bg: #e0e5ec;
-  --panel-bg: #e0e5ec;
-  --text: #333333;
-  --text-dim: #777777;
-  --border: #ffffff;
-  --primary: #333333;
-  --primary-text: #ffffff;
-  --glass: none;
-}
-*/
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  transition: all 0.3s;
-}
-
-/* LAYOUT */
-.container {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* SIDEBAR (Kiri) */
-.sidebar {
-  width: 300px;
-  background: var(--panel-bg);
-  border-right: 1px solid var(--border);
-  backdrop-filter: var(--glass);
-  -webkit-backdrop-filter: var(--glass);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  height: 100vh;
-  overflow-y: auto;
-}
-
-.brand {
-  font-family: var(--font-head);
-  font-size: 20px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.app-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.app-item {
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.2s;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.app-item:hover, .app-item.active {
-  background: rgba(255,255,255,0.1);
-  border-color: var(--primary);
-}
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); min-height: 100vh; transition: all 0.3s; }
+.container { display: flex; min-height: 100vh; }
+.sidebar { width: 300px; background: var(--panel-bg); border-right: 1px solid var(--border); backdrop-filter: var(--glass); padding: 20px; display: flex; flex-direction: column; gap: 20px; height: 100vh; overflow-y: auto; }
+.brand { font-family: var(--font-head); font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.app-list { display: flex; flex-direction: column; gap: 10px; }
+.app-item { padding: 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; }
+.app-item:hover, .app-item.active { background: rgba(255,255,255,0.1); border-color: var(--primary); }
 .app-item .name { font-weight: 800; font-size: 14px; }
 .app-item .status { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--border); }
-
-/* MAIN CONTENT (Kanan) */
-.main-content {
-  flex: 1;
-  padding: 40px;
-  overflow-y: auto;
-}
-
-.card {
-  background: var(--panel-bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-  backdrop-filter: var(--glass);
-  -webkit-backdrop-filter: var(--glass);
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-/* FORM STYLES */
+.main-content { flex: 1; padding: 40px; overflow-y: auto; }
+.card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; backdrop-filter: var(--glass); max-width: 800px; margin: 0 auto; }
 .form-group { margin-bottom: 16px; }
-.form-group label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: var(--text-dim);
-}
-.form-control {
-  width: 100%;
-  padding: 12px;
-  background: rgba(0,0,0,0.2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 14px;
-  outline: none;
-  transition: 0.2s;
-}
+.form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--text-dim); }
+.form-control { width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 14px; outline: none; transition: 0.2s; }
 .form-control:focus { border-color: var(--primary); }
 textarea.form-control { resize: vertical; min-height: 80px; }
-
-.row { display: flex; gap: 16px; }
-.row .form-group { flex: 1; }
-
-.checkbox-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.btn {
-  padding: 12px 24px;
-  border-radius: 8px;
-  border: none;
-  font-weight: 800;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: 0.2s;
-  font-size: 14px;
-}
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.row .form-group { flex: 1; min-width: 150px; }
+.checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+.btn { padding: 12px 24px; border-radius: 8px; border: none; font-weight: 800; font-family: var(--font-body); cursor: pointer; transition: 0.2s; font-size: 14px; }
 .btn-primary { background: var(--primary); color: var(--primary-text); width: 100%; }
 .btn-primary:hover { opacity: 0.8; }
 .btn-danger { background: var(--danger); color: #fff; }
 .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-
-/* TOPBAR ADMIN */
-.topbar-admin {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-}
-
-/* PREVIEW GAMBAR */
-.img-preview {
-  width: 60px; height: 60px;
-  border-radius: 8px;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  margin-top: 8px;
-}
-
-/* NOTIFIKASI */
-#toast {
-  position: fixed; top: 20px; right: 20px;
-  padding: 16px 24px;
-  background: var(--panel-bg);
-  border: 1px solid var(--primary);
-  border-radius: 8px;
-  backdrop-filter: var(--glass);
-  font-weight: 600;
-  transform: translateX(150%);
-  transition: 0.3s;
-  z-index: 9999;
-}
+.topbar-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.img-preview { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); margin-top: 8px; }
+#toast { position: fixed; top: 20px; right: 20px; padding: 16px 24px; background: var(--panel-bg); border: 1px solid var(--primary); border-radius: 8px; backdrop-filter: var(--glass); font-weight: 600; transform: translateX(150%); transition: 0.3s; z-index: 9999; }
 #toast.show { transform: translateX(0); }
 #toast.error { border-color: var(--danger); color: var(--danger); }
 #toast.success { border-color: var(--success); color: var(--success); }
-
-/* HIDDEN */
 .hidden { display: none !important; }
 </style>
 </head>
@@ -230,7 +50,6 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 
 <div id="toast">Notifikasi</div>
 
-<!-- HALAMAN LOGIN -->
 <div id="loginSection" class="container" style="align-items:center; justify-content:center;">
   <div class="card" style="width:400px;">
     <div class="brand" style="justify-content:center; margin-bottom:20px;">
@@ -238,7 +57,6 @@ textarea.form-control { resize: vertical; min-height: 80px; }
       Aether Admin
     </div>
     <p style="font-size:12px; text-align:center; color:var(--text-dim); margin-bottom:24px;">Masukkan Token GitHub Anda untuk mengakses panel kontrol.</p>
-    
     <div class="form-group">
       <label>GitHub Personal Access Token (PAT)</label>
       <input type="password" id="ghToken" class="form-control" placeholder="ghp_...">
@@ -251,26 +69,18 @@ textarea.form-control { resize: vertical; min-height: 80px; }
   </div>
 </div>
 
-<!-- HALAMAN DASHBOARD ADMIN -->
 <div id="adminSection" class="container hidden">
-  
-  <!-- SIDEBAR KIRI -->
   <div class="sidebar">
-    <div class="brand">
-      Aether Admin
-    </div>
+    <div class="brand">Aether Admin</div>
     <button class="btn btn-primary" onclick="resetForm()">+ Tambah Aplikasi Baru</button>
     <hr style="border-color:var(--border); margin: 10px 0;">
     <p style="font-size:12px; font-weight:800; color:var(--text-dim);">DAFTAR APLIKASI</p>
-    <div class="app-list" id="sidebarAppList">
-      <!-- Diisi via JS -->
-    </div>
+    <div class="app-list" id="sidebarAppList"></div>
     <div style="margin-top:auto; padding-top:20px;">
       <button class="btn btn-outline" style="width:100%; margin-bottom:10px;" onclick="logoutAdmin()">Putuskan Koneksi</button>
     </div>
   </div>
 
-  <!-- KONTEN KANAN (FORM) -->
   <div class="main-content">
     <div class="topbar-admin">
       <h2 id="formTitle" style="font-family:var(--font-head); font-weight:800; font-size:24px;">Tambah Aplikasi Baru</h2>
@@ -303,6 +113,10 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 
       <div class="row">
         <div class="form-group">
+          <label>Nama Developer</label>
+          <input type="text" id="fDeveloper" class="form-control" placeholder="contoh: Azka Dev">
+        </div>
+        <div class="form-group">
           <label>Versi</label>
           <input type="text" id="fVersion" class="form-control" placeholder="contoh: v1.0">
         </div>
@@ -317,7 +131,7 @@ textarea.form-control { resize: vertical; min-height: 80px; }
       </div>
 
       <div class="form-group">
-        <label>Link MediaFire (APK)</label>
+        <label>Link Unduhan (MediaFire / GitHub Releases / Direct Link)</label>
         <input type="text" id="fLink" class="form-control" placeholder="https://www.mediafire.com/file/...">
       </div>
 
@@ -361,142 +175,75 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 </div>
 
 <script>
-// ==========================================
-// KONFIGURASI & VARIABEL
-// ==========================================
 let GH_TOKEN = localStorage.getItem('gh_token') || '';
 let GH_REPO = localStorage.getItem('gh_repo') || 'ajkajiharka/atherstore';
 let GH_FILE = 'apps.json';
-let GH_SHA = ''; // Diperlukan untuk update file
+let GH_SHA = ''; 
 let APPS_DATA = [];
 
-// ==========================================
-// FUNGSI UTILITAS
-// ==========================================
 function showToast(msg, type = 'success') {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = `show ${type}`;
+  t.textContent = msg; t.className = `show ${type}`;
   setTimeout(() => t.className = '', 3000);
 }
-
 function getHeaders() {
-  return {
-    'Authorization': `token ${GH_TOKEN}`,
-    'Accept': 'application/vnd.github.v3+json',
-    'Content-Type': 'application/json'
-  };
+  return { 'Authorization': `token ${GH_TOKEN}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' };
 }
 
-// ==========================================
-// LOGIN & KONEKSI GITHUB
-// ==========================================
 async function loginAdmin() {
   const token = document.getElementById('ghToken').value.trim();
   const repo = document.getElementById('ghRepo').value.trim();
-  
   if (!token || !repo) return showToast('Token dan Repo wajib diisi!', 'error');
-  
-  GH_TOKEN = token;
-  GH_REPO = repo;
+  GH_TOKEN = token; GH_REPO = repo;
   
   try {
-    // Tes koneksi dengan mengambil file apps.json
-    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, {
-      headers: getHeaders()
-    });
-    
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, { headers: getHeaders() });
     if (!res.ok) {
       if (res.status === 401) throw new Error('Token GitHub tidak valid (Bad Credentials).');
       if (res.status === 404) throw new Error('File apps.json tidak ditemukan di repo tersebut.');
       throw new Error('Gagal terhubung ke GitHub.');
     }
-    
     const fileData = await res.json();
     GH_SHA = fileData.sha;
-    
-    // Decode Base64 dengan aman (mendukung karakter unicode)
-    const content = decodeURIComponent(atob(fileData.content).split('').map(function(c) {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-    }).join(''));
-    
+    const content = decodeURIComponent(atob(fileData.content).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
     APPS_DATA = JSON.parse(content);
-    
-    // Simpan ke localStorage
-    localStorage.setItem('gh_token', GH_TOKEN);
-    localStorage.setItem('gh_repo', GH_REPO);
-    
-    // Tampilkan Dashboard
+    localStorage.setItem('gh_token', GH_TOKEN); localStorage.setItem('gh_repo', GH_REPO);
     document.getElementById('loginSection').classList.add('hidden');
     document.getElementById('adminSection').classList.remove('hidden');
     document.getElementById('connStatus').textContent = `● Terhubung ke ${GH_REPO}`;
-    
-    renderSidebar();
-    showToast('Berhasil terhubung ke GitHub!');
-    
-  } catch (err) {
-    showToast(err.message, 'error');
-  }
+    renderSidebar(); showToast('Berhasil terhubung ke GitHub!');
+  } catch (err) { showToast(err.message, 'error'); }
 }
 
-function logoutAdmin() {
-  if (!confirm('Putuskan koneksi?')) return;
-  localStorage.removeItem('gh_token');
-  localStorage.removeItem('gh_repo');
-  location.reload();
-}
+function logoutAdmin() { if (confirm('Putuskan koneksi?')) { localStorage.removeItem('gh_token'); localStorage.removeItem('gh_repo'); location.reload(); } }
+window.onload = () => { if (GH_TOKEN && GH_REPO) { document.getElementById('ghToken').value = GH_TOKEN; document.getElementById('ghRepo').value = GH_REPO; loginAdmin(); } };
 
-// Cek login otomatis saat halaman dimuat
-window.onload = () => {
-  if (GH_TOKEN && GH_REPO) {
-    document.getElementById('ghToken').value = GH_TOKEN;
-    document.getElementById('ghRepo').value = GH_REPO;
-    loginAdmin(); // Langsung login
-  }
-};
-
-// ==========================================
-// RENDER SIDEBAR (DAFTAR APLIKASI)
-// ==========================================
 function renderSidebar() {
   const list = document.getElementById('sidebarAppList');
-  if (APPS_DATA.length === 0) {
-    list.innerHTML = '<p style="font-size:12px; color:var(--text-dim);">Belum ada aplikasi.</p>';
-    return;
-  }
-  
+  if (APPS_DATA.length === 0) return list.innerHTML = '<p style="font-size:12px; color:var(--text-dim);">Belum ada aplikasi.</p>';
   list.innerHTML = APPS_DATA.map((app, index) => `
     <div class="app-item ${index === parseInt(document.getElementById('appIndex').value) ? 'active' : ''}" onclick="editAplikasi(${index})">
       <div style="display:flex; align-items:center; gap:10px;">
         <img src="${app.iconUrl || 'https://files.catbox.moe/8f8f8f.png'}" style="width:24px; height:24px; border-radius:4px; object-fit:cover;">
-        <div>
-          <div class="name">${app.name}</div>
-          <div style="font-size:10px; color:var(--text-dim);">${app.category}</div>
-        </div>
+        <div><div class="name">${app.name}</div><div style="font-size:10px; color:var(--text-dim);">${app.category}</div></div>
       </div>
       <span class="status">${app.is_coming_soon ? 'Soon' : 'Rilis'}</span>
     </div>
   `).join('');
 }
 
-// ==========================================
-// FORM LOGIC (TAMBAH / EDIT)
-// ==========================================
 function resetForm() {
   document.getElementById('appIndex').value = '-1';
   document.getElementById('formTitle').textContent = 'Tambah Aplikasi Baru';
   document.getElementById('btnSave').textContent = 'Simpan Aplikasi Baru';
   document.getElementById('btnDelete').classList.add('hidden');
-  
-  // Kosongkan form
-  ['fId', 'fName', 'fTagline', 'fDesc', 'fVersion', 'fSize', 'fCategory', 'fLink', 'fScreenshots', 'fIconUrl'].forEach(id => {
+  ['fId', 'fName', 'fDeveloper', 'fTagline', 'fDesc', 'fVersion', 'fSize', 'fCategory', 'fLink', 'fScreenshots', 'fIconUrl'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementById('fIsPopular').checked = false;
   document.getElementById('fIsComingSoon').checked = false;
   document.getElementById('previewIcon').classList.add('hidden');
-  
-  renderSidebar(); // Hapus highlight aktif
+  renderSidebar();
 }
 
 function editAplikasi(index) {
@@ -505,10 +252,9 @@ function editAplikasi(index) {
   document.getElementById('formTitle').textContent = 'Edit Aplikasi';
   document.getElementById('btnSave').textContent = 'Update Aplikasi';
   document.getElementById('btnDelete').classList.remove('hidden');
-  
-  // Isi form
   document.getElementById('fId').value = app.id || '';
   document.getElementById('fName').value = app.name || '';
+  document.getElementById('fDeveloper').value = app.developer || '';
   document.getElementById('fTagline').value = app.tagline || '';
   document.getElementById('fDesc').value = app.desc || '';
   document.getElementById('fVersion').value = app.version || '';
@@ -517,75 +263,41 @@ function editAplikasi(index) {
   document.getElementById('fLink').value = app.link || '';
   document.getElementById('fScreenshots').value = (app.screenshots || []).join(', ');
   document.getElementById('fIconUrl').value = app.iconUrl || '';
-  
   document.getElementById('fIsPopular').checked = app.is_popular || false;
   document.getElementById('fIsComingSoon').checked = app.is_coming_soon || false;
   
   if (app.iconUrl) {
-    const prev = document.getElementById('previewIcon');
-    prev.src = app.iconUrl;
-    prev.classList.remove('hidden');
-  } else {
-    document.getElementById('previewIcon').classList.add('hidden');
-  }
-  
+    const prev = document.getElementById('previewIcon'); prev.src = app.iconUrl; prev.classList.remove('hidden');
+  } else { document.getElementById('previewIcon').classList.add('hidden'); }
   renderSidebar();
 }
 
-// ==========================================
-// UPLOAD CATBOX
-// ==========================================
 async function uploadKeCatbox(input) {
   if (input.files.length === 0) return;
-  const file = input.files[0];
-  
-  showToast('Mengunggah gambar ke Catbox...', 'success');
-  
-  const formData = new FormData();
-  formData.append('reqtype', 'fileupload');
-  formData.append('fileToUpload', file);
-  
+  const file = input.files[0]; showToast('Mengunggah gambar ke Catbox...', 'success');
+  const formData = new FormData(); formData.append('reqtype', 'fileupload'); formData.append('fileToUpload', file);
   try {
-    const res = await fetch('https://catbox.moe/user/api.php', {
-      method: 'POST',
-      body: formData
-    });
+    const res = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: formData });
     const url = await res.text();
-    
     if (!url.startsWith('https://')) throw new Error('Gagal upload');
-    
     document.getElementById('fIconUrl').value = url;
-    const prev = document.getElementById('previewIcon');
-    prev.src = url;
-    prev.classList.remove('hidden');
-    
+    const prev = document.getElementById('previewIcon'); prev.src = url; prev.classList.remove('hidden');
     showToast('Gambar berhasil diunggah!');
-  } catch (err) {
-    showToast('Gagal upload ke Catbox', 'error');
-  }
+  } catch (err) { showToast('Gagal upload ke Catbox', 'error'); }
 }
 
-// ==========================================
-// SIMPAN & HAPUS KE GITHUB
-// ==========================================
 async function simpanKeGitHub() {
   const index = parseInt(document.getElementById('appIndex').value);
   const btn = document.getElementById('btnSave');
-  
-  // Validasi
   const name = document.getElementById('fName').value.trim();
   const id = document.getElementById('fId').value.trim();
   const link = document.getElementById('fLink').value.trim();
-  
   if (!name || !id || !link) return showToast('ID, Nama, dan Link wajib diisi!', 'error');
+  btn.textContent = 'Menyimpan...'; btn.disabled = true;
   
-  btn.textContent = 'Menyimpan...';
-  btn.disabled = true;
-  
-  // Buat objek data
   const newApp = {
-    id: id,
-    name: name,
+    id: id, name: name,
+    developer: document.getElementById('fDeveloper').value.trim() || 'Tidak diketahui',
     tagline: document.getElementById('fTagline').value.trim(),
     desc: document.getElementById('fDesc').value.trim(),
     version: document.getElementById('fVersion').value.trim() || 'v1.0',
@@ -598,90 +310,46 @@ async function simpanKeGitHub() {
     is_coming_soon: document.getElementById('fIsComingSoon').checked
   };
   
-  // Update data array
-  if (index > -1) {
-    APPS_DATA[index] = newApp; // Edit
-  } else {
-    APPS_DATA.push(newApp); // Tambah baru
-  }
+  if (index > -1) { APPS_DATA[index] = newApp; } else { APPS_DATA.push(newApp); }
   
   try {
-    // Encode ke Base64 (mendukung unicode)
     const contentString = JSON.stringify(APPS_DATA, null, 2);
     const base64Content = btoa(encodeURIComponent(contentString).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
-    
-    // Kirim ke GitHub API
     const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, {
-      method: 'PUT',
-      headers: getHeaders(),
-      body: JSON.stringify({
-        message: `Admin: ${index > -1 ? 'Update' : 'Tambah'} aplikasi ${name}`,
-        content: base64Content,
-        sha: GH_SHA
-      })
+      method: 'PUT', headers: getHeaders(),
+      body: JSON.stringify({ message: `Admin: ${index > -1 ? 'Update' : 'Tambah'} aplikasi ${name}`, content: base64Content, sha: GH_SHA })
     });
-    
     if (!res.ok) throw new Error('Gagal menyimpan ke GitHub. Cek Token Anda.');
-    
-    const data = await res.json();
-    GH_SHA = data.content.sha; // Update SHA terbaru
-    
+    const data = await res.json(); GH_SHA = data.content.sha; 
     showToast('Berhasil disimpan ke GitHub!', 'success');
-    resetForm();
-    renderSidebar();
-    
-  } catch (err) {
-    showToast(err.message, 'error');
-  } finally {
-    btn.textContent = index > -1 ? 'Update Aplikasi' : 'Simpan Aplikasi Baru';
-    btn.disabled = false;
+    resetForm(); renderSidebar();
+  } catch (err) { showToast(err.message, 'error'); } finally {
+    btn.textContent = index > -1 ? 'Update Aplikasi' : 'Simpan Aplikasi Baru'; btn.disabled = false;
   }
 }
 
 async function hapusAplikasi() {
   const index = parseInt(document.getElementById('appIndex').value);
   if (index === -1) return;
-  
   const app = APPS_DATA[index];
   if (!confirm(`Yakin ingin menghapus "${app.name}" secara permanen?`)) return;
-  
-  const btn = document.getElementById('btnDelete');
-  btn.textContent = 'Menghapus...';
-  btn.disabled = true;
-  
-  APPS_DATA.splice(index, 1); // Hapus dari array
+  const btn = document.getElementById('btnDelete'); btn.textContent = 'Menghapus...'; btn.disabled = true;
+  APPS_DATA.splice(index, 1);
   
   try {
     const contentString = JSON.stringify(APPS_DATA, null, 2);
     const base64Content = btoa(encodeURIComponent(contentString).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
-    
     const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`, {
-      method: 'PUT',
-      headers: getHeaders(),
-      body: JSON.stringify({
-        message: `Admin: Hapus aplikasi ${app.name}`,
-        content: base64Content,
-        sha: GH_SHA
-      })
+      method: 'PUT', headers: getHeaders(),
+      body: JSON.stringify({ message: `Admin: Hapus aplikasi ${app.name}`, content: base64Content, sha: GH_SHA })
     });
-    
     if (!res.ok) throw new Error('Gagal menghapus dari GitHub.');
-    
-    const data = await res.json();
-    GH_SHA = data.content.sha;
-    
+    const data = await res.json(); GH_SHA = data.content.sha;
     showToast('Aplikasi berhasil dihapus!', 'success');
-    resetForm();
-    renderSidebar();
-    
+    resetForm(); renderSidebar();
   } catch (err) {
-    showToast(err.message, 'error');
-    // Kembalikan data jika gagal
-    APPS_DATA.splice(index, 0, app);
-  } finally {
-    btn.textContent = 'Hapus Aplikasi';
-    btn.disabled = false;
-  }
+    showToast(err.message, 'error'); APPS_DATA.splice(index, 0, app); 
+  } finally { btn.textContent = 'Hapus Aplikasi'; btn.disabled = false; }
 }
 </script>
 </body>
