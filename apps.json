@@ -47,5 +47,19 @@
     "iconUrl": "https://files.catbox.moe/boe6d5.jpg",
     "is_popular": true,
     "is_coming_soon": false
+  },
+  {
+    "id": "Smoothcam663",
+    "name": "Smoothcam",
+    "tagline": "W apk dev ( tidak di ketahui )",
+    "desc": "Camera dengan desain liquid glass dan camera natural banget bagus pokok nya downlod sekarang",
+    "version": "5.1",
+    "size": 121,
+    "category": "Camera",
+    "link": "https://github.com/slayedkaito/smoothcam-web/releases/download/V5.1/SmoothCam_v5.1_EllioWz.Amiaxf.apk",
+    "screenshots": [],
+    "iconUrl": "",
+    "is_popular": true,
+    "is_coming_soon": false
   }
 ]
