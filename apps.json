@@ -1,21 +1,5 @@
 [
   {
-    "id": "vpn-pro",
-    "name": "Aether VPN Pro",
-    "tagline": "Premium & Cepat",
-    "desc": "VPN super cepat tanpa batas kuota. Bebas akses internet tanpa hambatan.",
-    "version": "v5.0",
-    "size": 45,
-    "category": "Tools",
-    "link": "https://www.mediafire.com/file/CONTOH123/vpn.apk/file",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80"
-    ],
-    "iconUrl": "https://files.catbox.moe/8f8f8f.png",
-    "is_popular": false,
-    "is_coming_soon": false
-  },
-  {
     "id": "cyberpunk",
     "name": "Cyberpunk 2077 Mobile",
     "tagline": "Open World RPG",
