@@ -30,21 +30,5 @@
     "iconUrl": "https://files.catbox.moe/8f8f8f.png",
     "is_popular": true,
     "is_coming_soon": true
-  },
-  {
-    "id": "lumen-editor",
-    "name": "Lumen Editor",
-    "tagline": "Editor Foto Sinematik",
-    "desc": "Editor foto dengan filter sinematik. Akan segera hadir di AetherStore!",
-    "version": "v1.0",
-    "size": 76,
-    "category": "Fotografi",
-    "link": "#",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80"
-    ],
-    "iconUrl": "https://files.catbox.moe/8f8f8f.png",
-    "is_popular": false,
-    "is_coming_soon": true
   }
 ]
