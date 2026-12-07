@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <title>AetherStore — Premium App Store</title>
-
-<meta name="google-site-verification" content="-zXWVTIFtbTLGycOkJkbILlpM24lzTNDvApTslajaA0" />
-  
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kevinvoo/liquid-glass@1.0.0/dist/liquid-glass.min.js"></script>
 <style>
 :root {
   --bg: #000000;
@@ -36,6 +34,8 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:100px;transition:background 0.3s,color 0.3s}
+
+/* BACKGROUND & ANIMATIONS */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
 .blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;will-change:transform}
 .b1{width:55vmax;height:55vmax;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);top:-25%;left:-15%;animation:float 22s ease-in-out infinite}
@@ -44,6 +44,8 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-4%) scale(1.08)}66%{transform:translate(-5%,5%) scale(.95)}}
 @keyframes spin{100%{transform:rotate(360deg)}}
 @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* WELCOME SCREEN */
 #welcome{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,transform .8s;overflow:hidden}
 #welcome.hide{opacity:0;transform:scale(1.1);pointer-events:none}
 .cyber-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;perspective:500px;animation:gridMove 4s linear infinite;z-index:0}
@@ -64,9 +66,13 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 #welcome.scanning .fingerprint-box{border-style:solid;border-color:#fff}
 @keyframes scanAnim{0%{top:0}100%{top:100%}}
 .welcome-status{font-size:10px;color:#888;margin-top:20px;letter-spacing:1px}
+
+/* UTILS & GLASS */
 .glass{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass-border);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 40px rgba(0,0,0,.1)}
 .flex{display:flex;align-items:center;gap:10px}
 .hidden{display:none!important}
+
+/* TOPBAR & SEARCH */
 .topbar{position:sticky;top:0;z-index:50;padding:16px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);transition:background 0.3s}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-1px;color:var(--text)}
 .brand svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
@@ -81,6 +87,8 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .warn-box h3{color:var(--danger);font-size:12px;font-weight:800;margin-bottom:8px}
 .warn-box p{font-size:11px;color:var(--text-dim);margin-bottom:4px;line-height:1.5}
 .warn-box p:last-child{margin-bottom:0}
+
+/* PAGES & GRID */
 .page{display:none;animation:fadeIn .3s}
 .page.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -88,13 +96,15 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0 16px}
 .app-card{padding:16px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:.3s;border-radius:12px}
 .app-card:active{transform:scale(.98)}
-.app-icon{width:48px;height:48px;flex-shrink:0;border-radius:8px;background:var(--card-bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.app-icon{width:48px;height:48px;flex-shrink:0;border-radius:8px;background:var(--card-bg);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--glass-border)}
 .app-icon svg{width:24px;height:24px;color:var(--text)}
 .app-icon img{width:100%;height:100%;object-fit:cover}
 .app-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--text)}
 .app-desc{font-size:12px;color:var(--text-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chip{padding:4px 8px;border-radius:4px;background:var(--card-bg);font-size:10px;font-weight:600;color:var(--text-dim)}
 .verified{width:14px;height:14px;color:var(--text)}
+
+/* BOTTOM NAV iOS LIQUID GLASS */
 .bottom-nav{position:fixed;bottom:16px;left:16px;right:16px;z-index:80;display:flex;justify-content:space-around;padding:8px;background:var(--nav-bg);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid var(--glass-border);border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
 .nav-pill{position:absolute;height:calc(100% - 16px);top:8px;background:var(--card-bg);border-radius:16px;transition:all 0.35s cubic-bezier(0.2,0.8,0.2,1);z-index:-1;border:1px solid var(--glass-border)}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-dim);font-size:10px;font-weight:600;cursor:pointer;padding:8px 0;position:relative;z-index:1;transition:.2s}
@@ -105,16 +115,37 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .yellow-box:active { transform: scale(0.9); }
 .yellow-box svg {width: 24px;height: 24px;color: #000;stroke: #000;}
 .nav-center-highlight span {color: var(--text);font-size: 10px;font-weight: 800;}
+
+/* DETAIL VIEW & SCREENSHOTS */
 #detail{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:.4s;display:flex;flex-direction:column}
 #detail.active{transform:translateY(0)}
 .d-header{position:sticky;top:0;padding:16px;background:var(--bg);border-bottom:1px solid var(--glass-border);display:flex;gap:16px;align-items:center;z-index:10}
 .d-content{padding:24px;max-width:800px;margin:0 auto;width:100%}
-.screenshots{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;margin-top:20px}
-.screenshots img{height:200px;border-radius:12px;object-fit:cover}
+/* PERBAIKAN: Screenshot sekarang rapi dan bisa digeser */
+.screenshots {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-top: 20px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.screenshots img {
+  height: 220px;
+  min-width: 140px;
+  border-radius: 12px;
+  object-fit: cover;
+  scroll-snap-align: start;
+  border: 1px solid var(--glass-border);
+  background: var(--card-bg);
+}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;background:var(--card-bg);padding:16px;border-radius:12px;border:1px solid var(--glass-border);font-size:12px}
 .meta-item span:first-child{color:var(--text-dim);display:block;font-size:10px;margin-bottom:4px}
 .meta-item span:last-child{font-weight:700;color:var(--text)}
 .btn-download{width:100%;padding:16px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:800;font-family:inherit;border:none;cursor:pointer;margin-top:20px;display:flex;justify-content:center;align-items:center;gap:10px}
+
+/* REQUEST CARD PAGE */
 .request-form{margin:0 16px 16px;padding:20px;border-radius:16px;display:flex;flex-direction:column;gap:12px}
 .req-input{width:100%;padding:12px;background:var(--card-bg);border:1px solid var(--glass-border);border-radius:8px;color:var(--text);font-family:inherit;outline:none;font-size:13px}
 .req-input::placeholder{color:var(--text-dim)}
@@ -128,6 +159,8 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .card-value{font-size:16px;font-weight:700}
 .card-footer{margin-top:24px;padding-top:16px;border-top:1px dashed rgba(255,255,255,0.2);display:flex;justify-content:space-between;align-items:center;font-size:10px;position:relative;z-index:1}
 .btn-card-dl{width:100%;max-width:400px;margin:16px auto 0;padding:16px;border-radius:12px;background:var(--gold);color:#000;font-size:14px;font-weight:800;border:none;cursor:pointer;display:block}
+
+/* CONTACT PAGE */
 .contact-container { padding: 16px; }
 .contact-card {display: flex;align-items: center;gap: 20px;padding: 24px;border-radius: 20px;margin-bottom: 16px;position: relative;overflow: hidden;transition: transform 0.2s;}
 .contact-card:active { transform: scale(0.98); }
@@ -140,6 +173,8 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .contact-right p { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; }
 .btn-contact {display: inline-block;padding: 10px 18px;border-radius: 8px;font-size: 12px;font-weight: 800;text-decoration: none;background: var(--text);color: var(--bg);border: none;cursor: pointer;width: 100%;text-align: center;}
 .contact-deco {position: absolute;right: -20px;bottom: -20px;width: 100px;height: 100px;background: var(--text);opacity: 0.03;border-radius: 50%;}
+
+/* MODALS & SCAN SCREEN */
 .modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.active{display:flex}
 .modal-box{width:100%;max-width:350px;background:var(--bg);border:1px solid var(--glass-border);border-radius:16px;padding:24px;text-align:center;animation:pop .3s;color:var(--text)}
@@ -154,11 +189,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .scan-icon{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .scan-item.active .scan-icon{border-top-color:transparent;animation:spin 1s linear infinite}
 .scan-item.done .scan-icon{background:var(--text);border-color:var(--text);color:var(--bg)}
-.progress-container{width:100%;max-width:350px;display:none}
-.progress-header{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:10px}
-.progress-bar{height:8px;background:var(--card-bg);border-radius:99px;overflow:hidden;margin-bottom:8px}
-.progress-fill{height:100%;background:var(--text);width:0%;border-radius:99px;transition:width .2s}
-.progress-sub{font-size:11px;color:var(--text-dim);text-align:center}
 .install-success{display:none;flex-direction:column;align-items:center;animation:pop .5s}
 .install-success svg{width:80px;height:80px;color:var(--text);margin-bottom:20px}
 </style>
@@ -170,7 +200,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="cyber-grid"></div>
   <div class="welcome-content">
     <h1 class="glitch" data-text="AETHERSTORE">AETHERSTORE</h1>
-    <p class="welcome-sub">SYSTEM SECURED // V11.3</p>
+    <p class="welcome-sub">SYSTEM SECURED // V12</p>
     <div class="fingerprint-box" onclick="scanFingerprint()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 0 0-6 6c0 3.31 2.69 6 6 6s6-2.69 6-6a6 6 0 0 0-6-6zm0 10a4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4z"/><path d="M12 10a2 2 0 0 0-2 2c0 1.1.9 2 2 2s2-.9 2-2a2 2 0 0 0-2-2z"/></svg>
       <div class="scanner-line"></div>
@@ -325,7 +355,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 </div>
 
 <!-- BOTTOM NAV -->
-<nav class="bottom-nav">
+<nav class="bottom-nav liquid-glass-container">
   <div class="nav-pill" id="navPill"></div>
   <div class="nav-item active" onclick="switchTab('home', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home
@@ -334,7 +364,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Populer
   </div>
   <div class="nav-item nav-center-highlight" onclick="switchTab('contact', this)">
-    <div class="yellow-box">
+    <div class="yellow-box" id="yellowBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     </div>
     <span>Kontak</span>
@@ -356,7 +386,7 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="d-content" id="detailContent"></div>
 </div>
 
-<!-- DOWNLOAD & SCAN SCREEN -->
+<!-- SCAN & DOWNLOAD SCREEN (Animasi 1-100 Dihapus) -->
 <div class="dl-screen" id="dlScreen">
   <div id="scanPhase" class="scan-container">
     <h2 style="text-align:center;margin-bottom:20px;font-size:16px">Memindai Keamanan...</h2>
@@ -372,11 +402,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
       <li class="scan-item" id="scan-9"><div class="scan-icon"></div>9. Terverifikasi Aman</li>
       <li class="scan-item" id="scan-10"><div class="scan-icon"></div>10. Siap Diunduh</li>
     </ul>
-  </div>
-  <div id="downloadPhase" class="progress-container">
-    <div class="progress-header"><span id="dlAppName">Mengunduh...</span><span id="dlPercent">0%</span></div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-sub" id="dlStatus">Menghubungkan...</div>
   </div>
   <div id="installPhase" class="install-success">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -401,18 +426,15 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 
 <script>
 // ==========================================
-// MENGAMBIL DATA DARI APPS.JSON (DENGAN ERROR HANDLING)
+// LOAD DATA DARI APPS.JSON
 // ==========================================
 let APPS = [];
 
 async function loadApps() {
   try {
-    // Menambahkan ?v=Date.now() agar browser tidak menyimpan cache (selalu ambil data baru)
     const response = await fetch('/apps.json?v=' + Date.now()); 
     if (!response.ok) throw new Error('File apps.json tidak ditemukan di GitHub.');
-    
     APPS = await response.json();
-    
     renderApps();
     renderOffline();
   } catch (error) {
@@ -421,7 +443,7 @@ async function loadApps() {
       <div style="color:var(--danger);text-align:center;grid-column:1/-1;padding:20px;background:rgba(255,0,0,0.1);border-radius:12px;border:1px solid red">
         <b>Gagal Memuat Aplikasi!</b><br><br>
         <span style="font-size:12px">${error.message}</span><br><br>
-        <span style="font-size:11px;color:var(--text-dim)">Pastikan format JSON di dalam file <b>apps.json</b> benar. Seringkali ada tanda koma (,) atau tanda kutip (") yang kurang.</span>
+        <span style="font-size:11px;color:var(--text-dim)">Pastikan format JSON di dalam file <b>apps.json</b> benar.</span>
       </div>`;
   }
 }
@@ -432,7 +454,6 @@ const ICO = {
 };
 
 let currentApp = null;
-let downloadTimer = null;
 let userSession = JSON.parse(localStorage.getItem('aetherUser')) || null;
 
 // ==========================================
@@ -496,7 +517,7 @@ function logout() {
 }
 
 // ==========================================
-// NAVIGASI & RENDER (BACA DARI APPS.JSON)
+// NAVIGASI & RENDER
 // ==========================================
 function switchTab(tabId, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -529,13 +550,8 @@ function switchTab(tabId, el) {
 
 function renderApps() {
   const searchQ = document.getElementById('searchInput').value.toLowerCase();
-  
-  // LOGIKA DIPERBAIKI: Sekarang SEMUA aplikasi yang is_coming_soon=false muncul di Home
   const homeApps = APPS.filter(a => !a.is_coming_soon && a.name.toLowerCase().includes(searchQ));
-  
-  document.getElementById('grid-home').innerHTML = homeApps.length > 0 
-    ? homeApps.map(app => createCard(app)).join('') 
-    : '<p style="color:var(--text-dim);grid-column:1/-1;text-align:center">Tidak ada aplikasi yang cocok.</p>';
+  document.getElementById('grid-home').innerHTML = homeApps.length > 0 ? homeApps.map(app => createCard(app)).join('') : '<p style="color:var(--text-dim);grid-column:1/-1;text-align:center">Tidak ada aplikasi yang cocok.</p>';
   
   const popApps = APPS.filter(a => a.is_popular && !a.is_coming_soon).slice(0, 10);
   document.getElementById('rank-list').innerHTML = popApps.map((app, index) => `
@@ -576,7 +592,6 @@ function openDetail(id) {
 
   const iconHtml = currentApp.iconUrl ? `<img src="${currentApp.iconUrl}" style="width:100%;height:100%;object-fit:cover">` : ICO.default;
   
-  // Logika tombol
   let btnHtml = '';
   if (currentApp.is_coming_soon) {
     btnHtml = `<button class="btn-download" onclick="alert('Aplikasi ini belum rilis!')" style="background:var(--card-bg);color:var(--text-dim)">Belum Rilis</button>`;
@@ -604,7 +619,7 @@ function openDetail(id) {
 }
 
 // ==========================================
-// OFFLINE, SCAN, DOWNLOAD, REQUEST (TIDAK DIUBAH)
+// OFFLINE & SCAN LOGIC (Tanpa Unduhan 1-100%)
 // ==========================================
 function saveToOffline(app) {
   let offline = JSON.parse(localStorage.getItem('offlineApps') || '[]');
@@ -630,7 +645,7 @@ function renderOffline() {
         </div>
       </div>
       <div class="flex" style="gap:8px;margin-top:10px">
-        <button class="chip" style="padding:8px;flex:1;background:var(--text);color:var(--bg)" onclick="if('${app.link}' !== '#') window.location.href='/download?url=${encodeURIComponent(app.link)}'">Buka</button>
+        <button class="chip" style="padding:8px;flex:1;background:var(--text);color:var(--bg)" onclick="downloadLink('${app.link}')">Buka</button>
         <button class="chip" style="padding:8px;flex:1;border-color:var(--danger);color:var(--danger)" onclick="deleteOffline('${app.id}')">Copot</button>
       </div>
     </article>
@@ -643,23 +658,32 @@ function deleteOffline(id) {
   localStorage.setItem('offlineApps', JSON.stringify(offline));
   renderOffline();
 }
+
 function startScan(id) {
   currentApp = APPS.find(a => a.id === id);
   if (!currentApp) return;
   const dl = document.getElementById('dlScreen');
   dl.classList.add('active');
   document.getElementById('scanPhase').style.display = 'block';
-  document.getElementById('downloadPhase').style.display = 'none';
   document.getElementById('installPhase').style.display = 'none';
   document.getElementById('btnCancel').style.display = 'block';
   document.getElementById('dlAppName').textContent = `Mengunduh ${currentApp.name}`;
+  
   for(let i=1; i<=10; i++) document.getElementById(`scan-${i}`).className = 'scan-item';
+
   let step = 1;
   function runScan() {
     if (step > 10) {
+      // SCAN SELESAI -> LANGSUNG UNDUH
       document.getElementById('scanPhase').style.display = 'none';
-      document.getElementById('downloadPhase').style.display = 'block';
-      simulateDownload();
+      document.getElementById('installPhase').style.display = 'flex';
+      document.getElementById('btnCancel').style.display = 'none';
+      
+      saveToOffline(currentApp);
+      
+      setTimeout(() => {
+        downloadLink(currentApp.link);
+      }, 500);
       return;
     }
     const el = document.getElementById(`scan-${step}`);
@@ -674,35 +698,24 @@ function startScan(id) {
   }
   runScan();
 }
-function simulateDownload() {
-  let progress = 0;
-  const fill = document.getElementById('progressFill');
-  const percentText = document.getElementById('dlPercent');
-  const statusText = document.getElementById('dlStatus');
-  const conn = navigator.connection || { downlink: 10 };
-  const speed = Math.max(1, conn.downlink); 
-  downloadTimer = setInterval(() => {
-    progress += Math.random() * (speed > 5 ? 4 : 1.5);
-    if (progress > 100) progress = 100;
-    fill.style.width = progress + '%';
-    percentText.textContent = Math.floor(progress) + '%';
-    const mbDownloaded = ((progress / 100) * currentApp.size).toFixed(1);
-    statusText.textContent = `${mbDownloaded} MB dari ${currentApp.size} MB`;
-    if (progress >= 100) {
-      clearInterval(downloadTimer);
-      saveToOffline(currentApp);
-      setTimeout(() => {
-        document.getElementById('downloadPhase').style.display = 'none';
-        document.getElementById('installPhase').style.display = 'flex';
-        document.getElementById('btnCancel').style.display = 'none';
-        if(currentApp.link !== '#') {
-           window.location.href = `/download?url=${encodeURIComponent(currentApp.link)}`;
-        }
-      }, 800);
-    }
-  }, 200);
+
+// FUNGSI KHUSUS UNTUK MEMBEDAKAN LINK MEDIAFIRE ATAU DIRECT (GITHUB, DLL)
+function downloadLink(url) {
+  if (!url || url === '#') return;
+  if (url.includes('mediafire.com')) {
+    window.location.href = `/download?url=${encodeURIComponent(url)}`;
+  } else {
+    window.location.href = url;
+  }
 }
-function cancelDownload() { clearInterval(downloadTimer); document.getElementById('dlScreen').classList.remove('active'); }
+
+function cancelDownload() { 
+  document.getElementById('dlScreen').classList.remove('active'); 
+}
+
+// ==========================================
+// REQUEST CARD LOGIC
+// ==========================================
 function toggleReqDate() { const status = document.getElementById('reqStatus').value; document.getElementById('reqDate').classList.toggle('hidden', status !== 'date'); }
 function generateRequestCard() {
   const name = document.getElementById('reqName').value;
@@ -732,6 +745,9 @@ function downloadRequestCard() {
   });
 }
 
+// ==========================================
+// INIT
+// ==========================================
 window.onload = () => {
   const activeNav = document.querySelector('.nav-item.active');
   const center = document.querySelector('.nav-center-highlight');
@@ -742,10 +758,24 @@ window.onload = () => {
   }
   center.querySelector('span').style.color = 'var(--text-dim)';
   center.querySelector('.yellow-box').style.transform = 'translateY(-12px)';
+
+  // Liquid Glass Init
+  if (window.LiquidGlass) {
+    const bottomNav = document.querySelector('.bottom-nav');
+    if (bottomNav) {
+      bottomNav.dataset.config = JSON.stringify({ button: true, cornerRadius: 24 });
+      LiquidGlass.init(bottomNav); 
+    }
+    const yellowBox = document.getElementById('yellowBox');
+    if (yellowBox) {
+      yellowBox.dataset.config = JSON.stringify({ button: true, cornerRadius: 12 });
+      LiquidGlass.init(yellowBox);
+    }
+  }
 };
 
 checkAuth();
-loadApps(); // <--- Memuat data dari apps.json
+loadApps();
 </script>
 </body>
 </html>
