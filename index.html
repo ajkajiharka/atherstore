@@ -12,30 +12,19 @@
 <script src="https://cdn.jsdelivr.net/gh/kevinvoo/liquid-glass@1.0.0/dist/liquid-glass.min.js"></script>
 <style>
 :root {
-  --bg: #000000;
-  --text: #ffffff;
-  --text-dim: rgba(255,255,255,0.6);
+  --bg: #000000; --text: #ffffff; --text-dim: rgba(255,255,255,0.6);
   --glass-bg: linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
-  --glass-border: rgba(255,255,255,.12);
-  --nav-bg: rgba(10,10,10,0.7);
-  --card-bg: rgba(255,255,255,0.05);
-  --danger: #ff4444;
-  --gold: #ffd700;
+  --glass-border: rgba(255,255,255,.12); --nav-bg: rgba(10,10,10,0.7);
+  --card-bg: rgba(255,255,255,0.05); --danger: #ff4444; --gold: #ffd700;
 }
 [data-theme="light"] {
-  --bg: #f2f2f7;
-  --text: #000000;
-  --text-dim: rgba(0,0,0,0.6);
+  --bg: #f2f2f7; --text: #000000; --text-dim: rgba(0,0,0,0.6);
   --glass-bg: linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.3));
-  --glass-border: rgba(0,0,0,.1);
-  --nav-bg: rgba(255,255,255,0.8);
-  --card-bg: rgba(0,0,0,0.05);
+  --glass-border: rgba(0,0,0,.1); --nav-bg: rgba(255,255,255,0.8); --card-bg: rgba(0,0,0,0.05);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:100px;transition:background 0.3s,color 0.3s}
-
-/* BACKGROUND & ANIMATIONS */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
 .blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;will-change:transform}
 .b1{width:55vmax;height:55vmax;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);top:-25%;left:-15%;animation:float 22s ease-in-out infinite}
@@ -44,8 +33,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-4%) scale(1.08)}66%{transform:translate(-5%,5%) scale(.95)}}
 @keyframes spin{100%{transform:rotate(360deg)}}
 @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-
-/* WELCOME SCREEN */
 #welcome{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,transform .8s;overflow:hidden}
 #welcome.hide{opacity:0;transform:scale(1.1);pointer-events:none}
 .cyber-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;perspective:500px;animation:gridMove 4s linear infinite;z-index:0}
@@ -66,13 +53,9 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 #welcome.scanning .fingerprint-box{border-style:solid;border-color:#fff}
 @keyframes scanAnim{0%{top:0}100%{top:100%}}
 .welcome-status{font-size:10px;color:#888;margin-top:20px;letter-spacing:1px}
-
-/* UTILS & GLASS */
 .glass{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass-border);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 40px rgba(0,0,0,.1)}
 .flex{display:flex;align-items:center;gap:10px}
 .hidden{display:none!important}
-
-/* TOPBAR & SEARCH */
 .topbar{position:sticky;top:0;z-index:50;padding:16px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);transition:background 0.3s}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-1px;color:var(--text)}
 .brand svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
@@ -87,8 +70,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .warn-box h3{color:var(--danger);font-size:12px;font-weight:800;margin-bottom:8px}
 .warn-box p{font-size:11px;color:var(--text-dim);margin-bottom:4px;line-height:1.5}
 .warn-box p:last-child{margin-bottom:0}
-
-/* PAGES & GRID */
 .page{display:none;animation:fadeIn .3s}
 .page.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -103,8 +84,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .app-desc{font-size:12px;color:var(--text-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chip{padding:4px 8px;border-radius:4px;background:var(--card-bg);font-size:10px;font-weight:600;color:var(--text-dim)}
 .verified{width:14px;height:14px;color:var(--text)}
-
-/* BOTTOM NAV iOS LIQUID GLASS */
 .bottom-nav{position:fixed;bottom:16px;left:16px;right:16px;z-index:80;display:flex;justify-content:space-around;padding:8px;background:var(--nav-bg);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid var(--glass-border);border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
 .nav-pill{position:absolute;height:calc(100% - 16px);top:8px;background:var(--card-bg);border-radius:16px;transition:all 0.35s cubic-bezier(0.2,0.8,0.2,1);z-index:-1;border:1px solid var(--glass-border)}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-dim);font-size:10px;font-weight:600;cursor:pointer;padding:8px 0;position:relative;z-index:1;transition:.2s}
@@ -115,37 +94,16 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .yellow-box:active { transform: scale(0.9); }
 .yellow-box svg {width: 24px;height: 24px;color: #000;stroke: #000;}
 .nav-center-highlight span {color: var(--text);font-size: 10px;font-weight: 800;}
-
-/* DETAIL VIEW & SCREENSHOTS */
 #detail{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:.4s;display:flex;flex-direction:column}
 #detail.active{transform:translateY(0)}
 .d-header{position:sticky;top:0;padding:16px;background:var(--bg);border-bottom:1px solid var(--glass-border);display:flex;gap:16px;align-items:center;z-index:10}
 .d-content{padding:24px;max-width:800px;margin:0 auto;width:100%}
-/* PERBAIKAN: Screenshot sekarang rapi dan bisa digeser */
-.screenshots {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 12px;
-  margin-top: 20px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-}
-.screenshots img {
-  height: 220px;
-  min-width: 140px;
-  border-radius: 12px;
-  object-fit: cover;
-  scroll-snap-align: start;
-  border: 1px solid var(--glass-border);
-  background: var(--card-bg);
-}
+.screenshots{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;margin-top:20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.screenshots img{height:220px;min-width:140px;border-radius:12px;object-fit:cover;scroll-snap-align:start;border:1px solid var(--glass-border);background:var(--card-bg)}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;background:var(--card-bg);padding:16px;border-radius:12px;border:1px solid var(--glass-border);font-size:12px}
 .meta-item span:first-child{color:var(--text-dim);display:block;font-size:10px;margin-bottom:4px}
 .meta-item span:last-child{font-weight:700;color:var(--text)}
 .btn-download{width:100%;padding:16px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:800;font-family:inherit;border:none;cursor:pointer;margin-top:20px;display:flex;justify-content:center;align-items:center;gap:10px}
-
-/* REQUEST CARD PAGE */
 .request-form{margin:0 16px 16px;padding:20px;border-radius:16px;display:flex;flex-direction:column;gap:12px}
 .req-input{width:100%;padding:12px;background:var(--card-bg);border:1px solid var(--glass-border);border-radius:8px;color:var(--text);font-family:inherit;outline:none;font-size:13px}
 .req-input::placeholder{color:var(--text-dim)}
@@ -159,8 +117,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .card-value{font-size:16px;font-weight:700}
 .card-footer{margin-top:24px;padding-top:16px;border-top:1px dashed rgba(255,255,255,0.2);display:flex;justify-content:space-between;align-items:center;font-size:10px;position:relative;z-index:1}
 .btn-card-dl{width:100%;max-width:400px;margin:16px auto 0;padding:16px;border-radius:12px;background:var(--gold);color:#000;font-size:14px;font-weight:800;border:none;cursor:pointer;display:block}
-
-/* CONTACT PAGE */
 .contact-container { padding: 16px; }
 .contact-card {display: flex;align-items: center;gap: 20px;padding: 24px;border-radius: 20px;margin-bottom: 16px;position: relative;overflow: hidden;transition: transform 0.2s;}
 .contact-card:active { transform: scale(0.98); }
@@ -173,8 +129,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 .contact-right p { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; }
 .btn-contact {display: inline-block;padding: 10px 18px;border-radius: 8px;font-size: 12px;font-weight: 800;text-decoration: none;background: var(--text);color: var(--bg);border: none;cursor: pointer;width: 100%;text-align: center;}
 .contact-deco {position: absolute;right: -20px;bottom: -20px;width: 100px;height: 100px;background: var(--text);opacity: 0.03;border-radius: 50%;}
-
-/* MODALS & SCAN SCREEN */
 .modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.active{display:flex}
 .modal-box{width:100%;max-width:350px;background:var(--bg);border:1px solid var(--glass-border);border-radius:16px;padding:24px;text-align:center;animation:pop .3s;color:var(--text)}
@@ -240,19 +194,16 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <p>- Jika aplikasi tidak berfungsi, harap hubungi admin melalui menu Request.</p>
 </div>
 
-<!-- PAGE: BERANDA -->
 <div id="page-home" class="page active">
   <div class="section-title">Aplikasi Tersedia</div>
   <div class="grid" id="grid-home"></div>
 </div>
 
-<!-- PAGE: POPULER -->
 <div id="page-popular" class="page">
   <div class="section-title">Top 10 Game Populer</div>
   <div class="rank-list" id="rank-list"></div>
 </div>
 
-<!-- PAGE: KONTAK -->
 <div id="page-contact" class="page">
   <div class="section-title">Hubungi Admin</div>
   <div class="contact-container">
@@ -285,7 +236,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </div>
 
-<!-- PAGE: REQUEST APK -->
 <div id="page-request" class="page">
   <div class="section-title">Buat Request APK</div>
   <div class="request-form glass">
@@ -348,13 +298,11 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </div>
 
-<!-- PAGE: OFFLINE -->
 <div id="page-offline" class="page">
   <div class="section-title">Aplikasi Terunduh</div>
   <div class="grid" id="grid-offline"></div>
 </div>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav liquid-glass-container">
   <div class="nav-pill" id="navPill"></div>
   <div class="nav-item active" onclick="switchTab('home', this)">
@@ -377,7 +325,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   </div>
 </nav>
 
-<!-- DETAIL VIEW -->
 <div id="detail">
   <div class="d-header">
     <button class="btn-icon" onclick="document.getElementById('detail').classList.remove('active')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -386,7 +333,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <div class="d-content" id="detailContent"></div>
 </div>
 
-<!-- SCAN & DOWNLOAD SCREEN (Animasi 1-100 Dihapus) -->
 <div class="dl-screen" id="dlScreen">
   <div id="scanPhase" class="scan-container">
     <h2 style="text-align:center;margin-bottom:20px;font-size:16px">Memindai Keamanan...</h2>
@@ -412,7 +358,6 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
   <button id="btnCancel" style="margin-top:30px;background:var(--card-bg);border:none;color:var(--text);padding:10px 20px;border-radius:8px;font-family:inherit;font-weight:600" onclick="cancelDownload()">Batal</button>
 </div>
 
-<!-- LOGIN MODAL -->
 <div class="modal" id="loginModal">
   <div class="modal-box">
     <h2 style="margin-bottom:8px;font-size:18px">Login AetherStore</h2>
@@ -425,26 +370,16 @@ body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--tex
 </div>
 
 <script>
-// ==========================================
-// LOAD DATA DARI APPS.JSON
-// ==========================================
 let APPS = [];
-
 async function loadApps() {
   try {
     const response = await fetch('/apps.json?v=' + Date.now()); 
-    if (!response.ok) throw new Error('File apps.json tidak ditemukan di GitHub.');
+    if (!response.ok) throw new Error('File apps.json tidak ditemukan.');
     APPS = await response.json();
-    renderApps();
-    renderOffline();
+    renderApps(); renderOffline();
   } catch (error) {
     console.error("Error:", error);
-    document.getElementById('grid-home').innerHTML = `
-      <div style="color:var(--danger);text-align:center;grid-column:1/-1;padding:20px;background:rgba(255,0,0,0.1);border-radius:12px;border:1px solid red">
-        <b>Gagal Memuat Aplikasi!</b><br><br>
-        <span style="font-size:12px">${error.message}</span><br><br>
-        <span style="font-size:11px;color:var(--text-dim)">Pastikan format JSON di dalam file <b>apps.json</b> benar.</span>
-      </div>`;
+    document.getElementById('grid-home').innerHTML = `<div style="color:var(--danger);text-align:center;grid-column:1/-1;padding:20px;background:rgba(255,0,0,0.1);border-radius:12px;border:1px solid red"><b>Gagal Memuat Aplikasi!</b><br><br><span style="font-size:12px">${error.message}</span></div>`;
   }
 }
 
@@ -456,18 +391,13 @@ const ICO = {
 let currentApp = null;
 let userSession = JSON.parse(localStorage.getItem('aetherUser')) || null;
 
-// ==========================================
-// THEME TOGGLE & WELCOME & LOGIN
-// ==========================================
 function toggleTheme() {
   const isLight = document.body.getAttribute('data-theme') === 'light';
   if (isLight) {
-    document.body.removeAttribute('data-theme');
-    localStorage.setItem('theme', 'dark');
+    document.body.removeAttribute('data-theme'); localStorage.setItem('theme', 'dark');
     document.getElementById('themeIcon').innerHTML = `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>`;
   } else {
-    document.body.setAttribute('data-theme', 'light');
-    localStorage.setItem('theme', 'light');
+    document.body.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light');
     document.getElementById('themeIcon').innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
   }
 }
@@ -505,20 +435,14 @@ function mockLogin(provider) {
   const userId = 'user_' + Math.random().toString(36).substr(2, 9);
   userSession = { id: userId, name: name, provider: provider };
   localStorage.setItem('aetherUser', JSON.stringify(userSession));
-  checkAuth();
-  document.getElementById('loginModal').classList.remove('active');
+  checkAuth(); document.getElementById('loginModal').classList.remove('active');
 }
 function logout() {
   if(confirm("Yakin ingin keluar?")) {
-    userSession = null;
-    localStorage.removeItem('aetherUser');
-    checkAuth();
+    userSession = null; localStorage.removeItem('aetherUser'); checkAuth();
   }
 }
 
-// ==========================================
-// NAVIGASI & RENDER
-// ==========================================
 function switchTab(tabId, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(`page-${tabId}`).classList.add('active');
@@ -535,7 +459,6 @@ function switchTab(tabId, el) {
   }
   
   el.classList.add('active');
-  
   const pill = document.getElementById('navPill');
   if (el.classList.contains('nav-center-highlight')) {
     pill.style.opacity = '0';
@@ -544,7 +467,6 @@ function switchTab(tabId, el) {
     pill.style.left = el.offsetLeft + 'px';
     pill.style.width = el.offsetWidth + 'px';
   }
-  
   if (tabId === 'offline') renderOffline();
 }
 
@@ -558,10 +480,7 @@ function renderApps() {
     <div class="rank-card glass ${index === 0 ? 'rank-1' : ''}" onclick="openDetail('${app.id}')" style="display:flex;align-items:center;gap:16px;padding:16px;cursor:pointer;margin-bottom:12px;margin:0 16px;">
       <div class="rank-num" style="font-size:28px;font-weight:900;width:40px;text-align:center;-webkit-text-stroke:1px var(--text-dim);color:transparent;">${index + 1}</div>
       <div class="app-icon">${app.iconUrl ? `<img src="${app.iconUrl}" onerror="this.outerHTML='${ICO.default}'">` : ICO.default}</div>
-      <div style="flex:1">
-        <div class="app-name">${app.name} ${ICO.verified}</div>
-        <div style="font-size:11px;color:var(--text-dim)">${app.category}</div>
-      </div>
+      <div style="flex:1"><div class="app-name">${app.name} ${ICO.verified}</div><div style="font-size:11px;color:var(--text-dim)">${app.category}</div></div>
     </div>
   `).join('');
 }
@@ -607,25 +526,25 @@ function openDetail(id) {
     </div>
     <div class="screenshots">${(currentApp.screenshots||[]).map(img => `<img src="${img}">`).join('')}</div>
     <div style="margin:20px 0;font-size:13px;color:var(--text-dim);line-height:1.7">${currentApp.desc}</div>
+    
+    <!-- BAGIAN DEVELOPER DITAMBAHKAN DI SINI -->
     <div class="meta-grid">
+      <div class="meta-item"><span>Developer</span><span>${currentApp.developer || 'Tidak diketahui'}</span></div>
       <div class="meta-item"><span>Kategori</span><span>${currentApp.category}</span></div>
       <div class="meta-item"><span>Versi</span><span>${currentApp.version}</span></div>
       <div class="meta-item"><span>Ukuran</span><span>${currentApp.size} MB</span></div>
-      <div class="meta-item"><span>Keamanan</span><span>Terverifikasi</span></div>
+      <div class="meta-item" style="grid-column: span 2;"><span>Keamanan</span><span>Terverifikasi Aman</span></div>
     </div>
+    
     ${btnHtml}
   `;
   document.getElementById('detail').classList.add('active');
 }
 
-// ==========================================
-// OFFLINE & SCAN LOGIC (Tanpa Unduhan 1-100%)
-// ==========================================
 function saveToOffline(app) {
   let offline = JSON.parse(localStorage.getItem('offlineApps') || '[]');
   if(!offline.find(a => a.id === app.id)) {
-    offline.push(app);
-    localStorage.setItem('offlineApps', JSON.stringify(offline));
+    offline.push(app); localStorage.setItem('offlineApps', JSON.stringify(offline));
   }
 }
 function renderOffline() {
@@ -641,7 +560,7 @@ function renderOffline() {
         <div class="app-icon">${app.iconUrl ? `<img src="${app.iconUrl}">` : ICO.default}</div>
         <div>
           <div class="app-name">${app.name} ${ICO.verified}</div>
-          <div style="font-size:11px;color:var(--text-dim)">${app.version}</div>
+          <div style="font-size:11px;color:var(--text-dim)">${app.developer || app.version}</div>
         </div>
       </div>
       <div class="flex" style="gap:8px;margin-top:10px">
@@ -655,35 +574,29 @@ function deleteOffline(id) {
   if(!confirm("Hapus aplikasi ini dari perangkat?")) return;
   let offline = JSON.parse(localStorage.getItem('offlineApps') || '[]');
   offline = offline.filter(a => a.id !== id);
-  localStorage.setItem('offlineApps', JSON.stringify(offline));
-  renderOffline();
+  localStorage.setItem('offlineApps', JSON.stringify(offline)); renderOffline();
 }
 
 function startScan(id) {
   currentApp = APPS.find(a => a.id === id);
   if (!currentApp) return;
+  
   const dl = document.getElementById('dlScreen');
   dl.classList.add('active');
   document.getElementById('scanPhase').style.display = 'block';
   document.getElementById('installPhase').style.display = 'none';
   document.getElementById('btnCancel').style.display = 'block';
-  document.getElementById('dlAppName').textContent = `Mengunduh ${currentApp.name}`;
-  
+
   for(let i=1; i<=10; i++) document.getElementById(`scan-${i}`).className = 'scan-item';
 
   let step = 1;
   function runScan() {
     if (step > 10) {
-      // SCAN SELESAI -> LANGSUNG UNDUH
       document.getElementById('scanPhase').style.display = 'none';
       document.getElementById('installPhase').style.display = 'flex';
       document.getElementById('btnCancel').style.display = 'none';
-      
       saveToOffline(currentApp);
-      
-      setTimeout(() => {
-        downloadLink(currentApp.link);
-      }, 500);
+      setTimeout(() => { downloadLink(currentApp.link); }, 500);
       return;
     }
     const el = document.getElementById(`scan-${step}`);
@@ -699,7 +612,6 @@ function startScan(id) {
   runScan();
 }
 
-// FUNGSI KHUSUS UNTUK MEMBEDAKAN LINK MEDIAFIRE ATAU DIRECT (GITHUB, DLL)
 function downloadLink(url) {
   if (!url || url === '#') return;
   if (url.includes('mediafire.com')) {
@@ -708,14 +620,8 @@ function downloadLink(url) {
     window.location.href = url;
   }
 }
+function cancelDownload() { document.getElementById('dlScreen').classList.remove('active'); }
 
-function cancelDownload() { 
-  document.getElementById('dlScreen').classList.remove('active'); 
-}
-
-// ==========================================
-// REQUEST CARD LOGIC
-// ==========================================
 function toggleReqDate() { const status = document.getElementById('reqStatus').value; document.getElementById('reqDate').classList.toggle('hidden', status !== 'date'); }
 function generateRequestCard() {
   const name = document.getElementById('reqName').value;
@@ -739,15 +645,10 @@ function downloadRequestCard() {
   const card = document.getElementById('requestCard');
   html2canvas(card, { scale: 2, backgroundColor: null }).then(canvas => {
     const link = document.createElement('a');
-    link.download = 'Request_APK_Aether.png';
-    link.href = canvas.toDataURL();
-    link.click();
+    link.download = 'Request_APK_Aether.png'; link.href = canvas.toDataURL(); link.click();
   });
 }
 
-// ==========================================
-// INIT
-// ==========================================
 window.onload = () => {
   const activeNav = document.querySelector('.nav-item.active');
   const center = document.querySelector('.nav-center-highlight');
@@ -759,7 +660,6 @@ window.onload = () => {
   center.querySelector('span').style.color = 'var(--text-dim)';
   center.querySelector('.yellow-box').style.transform = 'translateY(-12px)';
 
-  // Liquid Glass Init
   if (window.LiquidGlass) {
     const bottomNav = document.querySelector('.bottom-nav');
     if (bottomNav) {
