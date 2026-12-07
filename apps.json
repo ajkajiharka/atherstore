@@ -40,8 +40,11 @@
     "size": 59.5,
     "category": "Music",
     "link": "https://www.mediafire.com/file/vwp44dpkmwe1fpy/Auvalys-5.0.0.apk/file",
-    "screenshots": [],
-    "iconUrl": "",
+    "screenshots": [
+      "https://files.catbox.moe/g4ebbz.jpg",
+      "https://files.catbox.moe/xq5ytf.jpg"
+    ],
+    "iconUrl": "https://files.catbox.moe/boe6d5.jpg",
     "is_popular": true,
     "is_coming_soon": false
   }
