@@ -77,5 +77,20 @@
     "iconUrl": "",
     "is_popular": false,
     "is_coming_soon": false
+  },
+  {
+    "id": "Prismadex4",
+    "name": "Prisma-dex4",
+    "developer": "Siapa ya",
+    "tagline": "Aplikasi desktop windows untuk andro",
+    "desc": "Fix ae ah maladn",
+    "version": "4.0.0",
+    "size": 12.36,
+    "category": "Tools",
+    "link": "https://www.mediafire.com/file/9ose23akj3w2jkr/com.GelinixEngine%20.PrismaDex-4.apk/file",
+    "screenshots": [],
+    "iconUrl": "",
+    "is_popular": true,
+    "is_coming_soon": false
   }
 ]
